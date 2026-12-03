@@ -41,8 +41,8 @@ const LinkedInIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="cu
 		<meta property="og:type" content="profile" />
 		<meta property="og:url" content="https://islandtwigstudios.com/resume" />
 		<meta property="og:image" content="https://islandtwigstudios.com/resume/og-card.jpg" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
+		<meta property="og:image:width" content="2400" />
+		<meta property="og:image:height" content="1260" />
 		<meta property="og:image:alt" content="Nick Holmquist, work history" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:image" content="https://islandtwigstudios.com/resume/og-card.jpg" />
@@ -52,7 +52,7 @@ const LinkedInIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="cu
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
 			rel="stylesheet"
 		/>
 
@@ -60,7 +60,7 @@ const LinkedInIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="cu
 		<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6a34cfa780bd40efae643f14cefb6a90"}' is:inline></script>
 		<!-- End Cloudflare Web Analytics -->
 	</head>
-	<body class="rz" data-view="all">
+	<body class="rz neo" data-view="all">
 		<div class="topbar">
 			<div class="wrap bar">
 				<a class="back" href="/">← <span class="back-full">Brand work</span><span class="back-compact">Home</span></a>
@@ -103,10 +103,6 @@ const LinkedInIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="cu
 		</div>
 
 		<main class="wrap">
-			<p class="count" id="count" aria-live="polite" style={vt('rz-count')}>
-				Showing all {totalPoints} points across {JOBS.length} roles
-			</p>
-
 			<header class="rhead">
 				<div class="portrait" style={vt('rz-photo')}>
 					<span class="portrait-shape" aria-hidden="true"></span>
@@ -174,6 +170,9 @@ const LinkedInIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="cu
 
 			<section class="experience">
 				<h2>Experience</h2>
+				<p class="count" id="count" aria-live="polite" style={vt('rz-count')}>
+				Showing all {totalPoints} points across {JOBS.length} roles
+			</p>
 				{JOBS.map((j) => (
 					<article class="job" id={`job-${j.id}`} data-job={j.id} style={vt(`rz-job-${j.id}`)}>
 						<div class="job-meta">
@@ -688,6 +687,202 @@ const LinkedInIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="cu
 				.rz .job { break-inside: avoid; padding: 12px 0; }
 				.rz .win { background: none; }
 				.rz .enter, .rz .gbar { animation: none !important; }
+			}
+		</style>
+		<!-- Neobrutalist skin: overrides the base styles above. Palette tokens are at the top so colors are easy to swap. -->
+		<style is:global>
+			body.rz.neo {
+				--k: #111111;              /* outlines + shadows */
+				--purple: #5a0273;         /* IslandTwig purple */
+				--lilac: #c9a3d6;          /* soft purple (from #b58dc0) */
+				--yellow: #ffd34e;
+				--mint: #9edcc0;
+				--sky: #8ecbf0;
+				--pink: #f2a0c8;
+				--orange: #f5a86a;
+				--paper: #ffffff;          /* white cards pop off the cream page */
+				--accent: var(--purple);
+				--accent-bright: var(--lilac);
+				--ink: var(--k);
+				--muted: #3d3a42;
+				--line: var(--k);
+				--bw: 3px;
+				--sh: 5px 5px 0 var(--k);
+				--sh-sm: 3px 3px 0 var(--k);
+				--display: 'Archivo Black', 'Arial Black', sans-serif;
+				font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+				background-color: #fbf6ec;  /* warm cream with faint, widely spaced dots */
+				background-image: radial-gradient(rgba(17, 17, 17, 0.13) 1.2px, transparent 1.5px);
+				background-size: 44px 44px;
+				background-position: 22px 22px;
+			}
+			/* Each company gets its own color */
+			.neo [data-job='chargebee']  { --jc: var(--lilac); }
+			.neo [data-job='syncpoint']  { --jc: var(--sky); }
+			.neo [data-job='adobe']      { --jc: var(--pink); }
+			.neo [data-job='vanta']      { --jc: var(--mint); }
+			.neo [data-job='peek']       { --jc: var(--yellow); }
+			.neo [data-job='stampin-up'] { --jc: var(--orange); }
+
+			/* ---------- Top bar ---------- */
+			body.rz.neo .topbar { background: #fbf6ec; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: var(--bw) solid var(--k); }
+			body.rz.neo .back { color: var(--k); font-weight: 700; }
+			body.rz.neo .back:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+			body.rz.neo .cta {
+				background: var(--yellow); color: var(--k); border: var(--bw) solid var(--k); border-radius: 8px;
+				box-shadow: var(--sh-sm); font-weight: 700; transition: transform 0.12s, box-shadow 0.12s;
+			}
+			body.rz.neo .cta:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--k); }
+			body.rz.neo .cta:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--k); }
+
+			body.rz.neo .tabs { gap: 10px; padding: 0 4px 4px 0; }
+			body.rz.neo .tab {
+				border: 2.5px solid var(--k); border-radius: 8px; background: #fff; color: var(--k); font-weight: 700;
+				box-shadow: var(--sh-sm); transition: transform 0.12s, box-shadow 0.12s, color 0.3s;
+			}
+			body.rz.neo .tab:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--k); border-color: var(--k); }
+			body.rz.neo .tab:active { transform: translate(3px, 3px); box-shadow: none; }
+			body.rz.neo .tab.all { border-style: solid; }
+			body.rz.neo .tab[aria-selected='true'] { background: transparent; border-color: transparent; box-shadow: none; color: #fff; transform: translate(3px, 3px); }
+			body.rz.neo .pill { background: var(--purple); border: 2.5px solid var(--k); border-radius: 8px; transform-origin: 0 0; }
+			body.rz.neo .pill { margin: 3px 0 0 3px; }
+			body.rz.neo:not(.ready) .tab[aria-selected='true'] { background: var(--purple); }
+			body.rz.neo .count { display: inline-block; margin: 0 0 0 16px; vertical-align: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+			/* ---------- Header ---------- */
+			body.rz.neo .rhead { padding-top: 40px; }
+			body.rz.neo .rhead h1 {
+				display: inline-block; font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em;
+				font-size: clamp(32px, 7vw, 56px); line-height: 1; padding: 16px 26px 12px;
+				background: var(--lilac); border: var(--bw) solid var(--k); box-shadow: 7px 7px 0 var(--k);
+				transform: rotate(-1deg); margin: 8px 0 10px 6px;
+			}
+			body.rz.neo .status {
+				font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase;
+				color: var(--k); background: var(--mint); border: var(--bw) solid var(--k); border-radius: 0;
+				box-shadow: var(--sh-sm); padding: 6px 12px; margin-bottom: 18px;
+			}
+			body.rz.neo .status-dot { background: var(--k); border-radius: 0; width: 9px; height: 9px; }
+			body.rz.neo .role-title { font-weight: 800; color: var(--purple); font-size: 18px; letter-spacing: -0.01em; margin-top: 22px; }
+			body.rz.neo .links { color: var(--k); font-weight: 500; }
+			body.rz.neo .links a { color: var(--purple); text-decoration-thickness: 2px; }
+			body.rz.neo .summary {
+				background: var(--paper); border: var(--bw) solid var(--k); box-shadow: var(--sh); padding: 18px 20px; font-size: 16.5px;
+				display: flow-root;
+			}
+
+			body.rz.neo .portrait { shape-outside: inset(0); }
+			body.rz.neo .portrait img { border-radius: 0; border: var(--bw) solid var(--k); box-shadow: none; }
+			body.rz.neo .portrait-shape { border-radius: 0; background: var(--pink); border: var(--bw) solid var(--k); }
+
+			body.rz.neo .stats { gap: 14px; background: none; border: 0; border-radius: 0; overflow: visible; padding: 0 6px 6px 0; }
+			body.rz.neo .stat { border: var(--bw) solid var(--k); box-shadow: var(--sh); padding: 14px 16px; }
+			body.rz.neo .stat { background: #fff; box-shadow: 4px 4px 0 var(--k); border-top-width: 14px; }
+			body.rz.neo .stat:nth-child(1) { border-top-color: var(--yellow); }
+			body.rz.neo .stat:nth-child(2) { border-top-color: var(--sky); }
+			body.rz.neo .stat:nth-child(3) { border-top-color: var(--pink); }
+			body.rz.neo .stat:nth-child(4) { border-top-color: var(--mint); }
+			body.rz.neo .stat { position: relative; }
+			body.rz.neo .stat::before { content: ''; position: absolute; left: -3px; right: -3px; top: -14px; height: 14px; border: var(--bw) solid var(--k); border-bottom-width: 2.5px; pointer-events: none; }
+			body.rz.neo .stat dt { font-family: var(--display); font-weight: 400; color: var(--k); font-size: 32px; letter-spacing: 0; }
+			body.rz.neo .stat dd { color: var(--k); font-weight: 600; }
+
+			body.rz.neo .chips { gap: 8px; margin-top: 22px; }
+			body.rz.neo .chip { background: #fff; color: var(--k); border: 2px solid var(--k); border-radius: 6px; font-weight: 600; }
+
+			/* ---------- Section headers: tilted labels ---------- */
+			body.rz.neo section h2 {
+				display: inline-block; font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: 0.02em;
+				color: var(--k); background: var(--lilac); border: var(--bw) solid var(--k); box-shadow: 5px 5px 0 var(--k);
+				padding: 8px 16px 6px; margin: 56px 0 18px;
+			}
+
+			/* ---------- Career timeline: a gridded panel ---------- */
+			body.rz.neo .gantt { background: var(--paper); border: var(--bw) solid var(--k); box-shadow: var(--sh); padding: 18px 18px 10px; gap: 10px; margin-top: 0; }
+			body.rz.neo .gname { font-weight: 700; color: var(--k); }
+			body.rz.neo .gtrack { height: 22px; border-radius: 0; background: #fff; border: 2px solid var(--k); }
+			body.rz.neo .gbar { top: -2px; bottom: -2px; border-radius: 0; background: var(--jc, var(--purple)); border: 2px solid var(--k); }
+			body.rz.neo .gbar.now { background: repeating-linear-gradient(-45deg, var(--jc) 0 6px, #fff 6px 9px); }
+			body.rz.neo .grow:hover .gbar, body.rz.neo .grow.active .gbar { transform: scaleY(1.35); box-shadow: 3px 3px 0 var(--k); }
+			body.rz.neo .grow.active .gname, body.rz.neo .grow:hover .gname { color: var(--purple); }
+			body.rz.neo .grow.off .gbar { background: #e4e0e6; }
+			body.rz.neo .gaxis .gtrack { border: 0; background: none; }
+			body.rz.neo .tick { color: var(--k); font-weight: 700; }
+
+			body.rz.neo .minimap { background: #fbf6ec; border-bottom: var(--bw) solid var(--k); box-shadow: none; }
+			body.rz.neo .mm-label { font-family: var(--display); font-weight: 400; color: var(--k); text-transform: uppercase; }
+			body.rz.neo .mm-lane { height: 6px; border-radius: 0; background: #f1eef2; }
+			body.rz.neo .mm-bar { border-radius: 0; background: #d8d2db; }
+			body.rz.neo .mm-lane.active .mm-bar { background: var(--jc); outline: 1.5px solid var(--k); }
+
+			/* ---------- Experience: each job is a card ---------- */
+			body.rz.neo .job {
+				background: var(--paper); border: var(--bw) solid var(--k); box-shadow: var(--sh);
+				padding: 22px 24px; margin-bottom: 26px; scroll-margin-top: 90px;
+			}
+			body.rz.neo .job:last-child { border-bottom: var(--bw) solid var(--k); }
+			body.rz.neo .job-meta .co {
+				display: inline-block; font-family: var(--display); font-weight: 400; font-size: 15px; text-transform: uppercase; letter-spacing: 0.02em;
+				background: var(--jc); border: 2.5px solid var(--k); box-shadow: var(--sh-sm); padding: 5px 10px 3px;
+			}
+			body.rz.neo .job-meta .dates { color: var(--k); font-weight: 600; margin-top: 10px; }
+			body.rz.neo .note { display: block; width: fit-content; margin: 10px 0 0; color: var(--k); background: var(--yellow); border: 2px solid var(--k); border-radius: 0; transform: rotate(-3deg); font-family: inherit; font-weight: 800; }
+			body.rz.neo .job h3 { font-family: var(--display); font-weight: 400; font-size: 18px; text-transform: uppercase; letter-spacing: 0.01em; }
+			body.rz.neo .path { color: var(--purple); font-weight: 700; }
+			body.rz.neo .bullets li::marker { color: var(--k); content: '■  '; font-size: 0.7em; }
+			body.rz.neo .tag { color: var(--k); border: 1.5px solid var(--k); background: #fff; border-radius: 0; }
+			body.rz.neo .win {
+				background: var(--yellow); border: var(--bw) solid var(--k); border-radius: 0; box-shadow: 4px 4px 0 var(--k);
+				font-weight: 500; margin-top: 18px;
+			}
+			body.rz.neo .win-label { font-family: var(--display); font-weight: 400; color: var(--k); }
+
+			/* ---------- Skills ---------- */
+			body.rz.neo .skills dl { background: var(--paper); border: var(--bw) solid var(--k); box-shadow: var(--sh); padding: 22px 24px; margin-top: 0; }
+			body.rz.neo .skills dt { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 14px; letter-spacing: 0.02em; }
+			body.rz.neo .skills dd { color: var(--k); }
+
+			/* ---------- Footer ---------- */
+			body.rz.neo .glance h2 { background: var(--sky); }
+			body.rz.neo .experience h2 { background: var(--pink); }
+			body.rz.neo .skills h2 { background: var(--mint); }
+			body.rz.neo .rfoot-card { background: var(--purple); border: var(--bw) solid var(--k); border-radius: 0; box-shadow: 9px 9px 0 var(--k); overflow: visible; }
+			body.rz.neo .rfoot-card::before { display: none; }
+			body.rz.neo .rfoot-eyebrow { display: inline-block; font-family: var(--display); font-weight: 400; color: var(--k); background: var(--yellow); border: 2px solid var(--k); padding: 3px 8px 1px; transform: rotate(-2deg); }
+			body.rz.neo .rfoot-card .cta { background: #fff; color: var(--k); }
+			body.rz.neo .rfoot-card h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; margin-top: 12px; }
+			body.rz.neo .rfoot-card p:not(.rfoot-eyebrow) { color: #f1e6f5; }
+			body.rz.neo .rfoot-small { color: var(--k); font-weight: 600; }
+			body.rz.neo .rfoot-small a { color: var(--purple); }
+
+
+			/* Tab switches: cards get picked up and set down instead of blurring */
+			@keyframes rzblurout { to { opacity: 0; transform: translate(5px, -6px); } }
+			@keyframes rzblurin { 0% { opacity: 0; transform: translate(-7px, -9px); } 70% { opacity: 1; transform: translate(1px, 1px); } 100% { transform: none; } }
+			@keyframes rzleave { to { opacity: 0; transform: translate(-16px, 4px) rotate(-1.5deg); } }
+			@keyframes rzarrive { 0% { opacity: 0; transform: translate(-8px, -12px) rotate(1deg); } 70% { opacity: 1; transform: translate(1px, 1px) rotate(0); } 100% { transform: none; } }
+
+			/* No per-bullet view tags: too busy in the Full History view */
+			body.rz.neo .tags { display: none; }
+
+			/* Job cards lift toward you on hover */
+			body.rz.neo .job { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+			@media (hover: hover) {
+				body.rz.neo .job:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--k); }
+			}
+			@media (max-width: 680px) {
+				body.rz.neo .portrait { margin: 4px 6px 10px 14px; }
+				body.rz.neo .rhead h1 { padding: 12px 16px 9px; box-shadow: 6px 6px 0 var(--k); }
+				body.rz.neo .stat dt { font-size: 24px; }
+				body.rz.neo .job { padding: 18px 16px; }
+				body.rz.neo .job-meta { flex-wrap: wrap; }
+				body.rz.neo .tabs { gap: 7px; }
+				body.rz.neo { --sh: 4px 4px 0 var(--k); }
+				body.rz.neo .rfoot-card { box-shadow: 6px 6px 0 var(--k); }
+			}
+			@media print {
+				body.rz.neo { background: #fff; }
+				body.rz.neo .job, body.rz.neo .stat, body.rz.neo .summary, body.rz.neo .skills dl { box-shadow: none; transform: none; }
 			}
 		</style>
 	</body>
