@@ -33,8 +33,8 @@
 :root {
     /* Page canvas, site-wide. Back to near-black ink from the navy
        luxury detour. */
-    --bg: #181a19;
-    --bg-deep: #0f100f;
+    --bg: #fbf6ec;
+    --bg-deep: #111111;
 
     /* Single accent — deep purple (EXPERIMENTAL: stripped-back
        black/white/purple system). Both --accent and --accent-cool
@@ -50,11 +50,11 @@
        legible as text) — this tint passes ~6.3:1, used for the headline
        highlight word, the nav active/hover link color, and any other
        "this accent as text directly on ink" case. */
-    --accent-bright: #b58dc0;
-    --accent-dim: rgba(90, 2, 115, 0.16);
+    --accent-bright: #5a0273;
+    --accent-dim: rgba(90, 2, 115, 0.1);
 
     --accent-cool: #5a0273;
-    --accent-cool-bright: #b58dc0;
+    --accent-cool-bright: #5a0273;
     --accent-cool-dim: rgba(90, 2, 115, 0.16);
 
     /* Text for eyebrow pills and badges filled with --accent-cool
@@ -64,20 +64,20 @@
 
     /* Default text, site-wide. Neutral white/gray now (EXPERIMENTAL:
        black/white/purple pass), not the earlier warm bone tint. */
-    --text-strong: #f5f5f5;
-    --text: #f5f5f5;
-    --text-dim: rgba(245, 245, 245, 0.72);
-    --text-faint: rgba(245, 245, 245, 0.05);
+    --text-strong: #111111;
+    --text: #111111;
+    --text-dim: #3d3a42;
+    --text-faint: rgba(17, 17, 17, 0.05);
 
     /* Borders, site-wide */
-    --border: rgba(255, 255, 255, 0.14);
-    --nav-border: rgba(255, 255, 255, 0.14);
-    --nav-bg: rgba(24, 26, 25, 0.85);
+    --border: rgba(17, 17, 17, 0.2);
+    --nav-border: #111111;
+    --nav-bg: #fbf6ec;
 
     /* Card surfaces on the ink canvas: translucent panels, not
        literal light cards. */
-    --surface: rgba(255, 255, 255, 0.08);
-    --surface-raised: rgba(255, 255, 255, 0.13);
+    --surface: #ffffff;
+    --surface-raised: #ffffff;
 
     /* Legacy aliases so nothing dangles. */
     --accent-warm: var(--accent);
@@ -86,12 +86,12 @@
     /* Dark text pair for light "rest stop" bands (Band.astro's cream/
        soft variants). Global rather than page-scoped so any page can
        use Band, not just the homepage. */
-    --band-text-strong: #1a1c1a;
-    --band-text-dim: #5a5f5a;
+    --band-text-strong: #111111;
+    --band-text-dim: #3d3a42;
 
     /* All primary/CTA buttons use this text color, site-wide.
        Light text on the deep purple fill passes AA very well (~12.4:1). */
-    --btn-primary-text: #f5f5f5;
+    --btn-primary-text: #111111;
 
     /* Shadow ink, three depths used across hover/lightbox elevation. */
     --shadow-color: rgba(0, 0, 0, 0.25);
@@ -106,24 +106,24 @@
     --overlay-scrim: rgba(17, 17, 16, 0.85);
     --lightbox-backdrop: rgba(17, 17, 16, 0.75);
     --overlay-text: #f5f5f5;
-    --overlay-text-accent: var(--accent-bright);
+    --overlay-text-accent: #c9a3d6;
 
     /* Explicit light/dark text pair, matched to the naming the
        homepage band table uses. Same values as --text-strong /
        --text-dim above; kept as distinct names for clarity where
        a rule specifically means "text on the dark canvas." */
-    --text-on-dark: #f5f5f5;
-    --text-on-dark-dim: rgba(245, 245, 245, 0.72);
-    --border-on-dark: rgba(255, 255, 255, 0.14);
+    --text-on-dark: #111111;
+    --text-on-dark-dim: #3d3a42;
+    --border-on-dark: #111111;
 
     /* Light "rest stop" surfaces — neutral white/gray now (EXPERIMENTAL:
        black/white/purple pass), replacing the warm cream family used by
        every earlier pass this session. Also used by the shared
        intake-form card. */
     --surface-cream: #ffffff;
-    --surface-soft: #f0f0f0;
+    --surface-soft: #f3e8f6;
     --surface-card: #e0e0e0;
-    --border-on-light: #d0d0d0;
+    --border-on-light: #111111;
 
     /* Category hues for case-study accent coding. Unchanged, low
        usage, not part of this pass. */
@@ -133,6 +133,25 @@
     --hue-lavender-dim: rgba(111, 95, 144, 0.12);
     --hue-coral: #8a5245;
     --hue-coral-dim: rgba(138, 82, 69, 0.12);
+
+    /* ═══ Neobrutalist palette (Dec 2026, matches /resume) ═══
+       Black outlines + hard offset shadows on a warm cream canvas.
+       Purple stays the brand thread; yellow = primary action;
+       the pastels mark categories and stickers. */
+    --k: #111111;
+    --purple: #5a0273;
+    --lilac: #c9a3d6;
+    --yellow: #ffd34e;
+    --mint: #9edcc0;
+    --sky: #8ecbf0;
+    --pink: #f2a0c8;
+    --orange: #f5a86a;
+    --bw: 3px;
+    --sh: 5px 5px 0 var(--k);
+    --sh-sm: 3px 3px 0 var(--k);
+    --sh-lg: 8px 8px 0 var(--k);
+    --display: 'Archivo Black', 'Arial Black', sans-serif;
+    --dots: radial-gradient(rgba(17, 17, 17, 0.13) 1.2px, transparent 1.5px);
 
     --radius: 12px;
     --radius-sm: 8px;
@@ -162,10 +181,10 @@
     --fs-process-num: 26px;
 
     --grid-stroke: rgba(255, 255, 255, 0.05);
-    --noise-opacity: 0.15;
-    --bloom-warm-1: rgba(90, 2, 115, 0.07);
-    --bloom-sage-1: rgba(90, 2, 115, 0.05);
-    --bloom-warm-2: rgba(90, 2, 115, 0.04);
+    --noise-opacity: 0;
+    --bloom-warm-1: transparent;
+    --bloom-sage-1: transparent;
+    --bloom-warm-2: transparent;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -183,8 +202,9 @@ body {
        identically across all screen densities and viewport sizes.
        Stroke color is baked into the data URI, so it can't be
        parameterized with a var() directly. */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M 40 0 L 0 0 0 40' fill='none' stroke='rgba(255%2C255%2C255%2C0.05)' stroke-width='0.5'/%3E%3C/svg%3E");
-    background-size: 28px 28px;
+    background-image: var(--dots);
+    background-size: 44px 44px;
+    background-position: 22px 22px;
     color: var(--text);
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 400;
@@ -494,4 +514,133 @@ nav {
     background: var(--hue-coral-dim);
     border: 1px solid rgba(168, 110, 98, 0.3);
     border-radius: var(--radius-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NEOBRUTALIST LAYER (Dec 2026)
+   One shared skin for every page, matching /resume. Selectors are
+   prefixed with `#site` (the body's id) so they outrank each page's
+   Astro-scoped rules (class + data attribute) without !important. When a new
+   card, button or image role appears on a page, add its class to the
+   matching list below instead of restyling it page by page.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Headings: chunky display face, mixed case */
+#site .page :is(h1, h2, .problem-line):not(.eyebrow) { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+
+/* The highlighted words in a headline sit in a lilac marker box */
+#site .accent-word {
+    display: inline-block; color: var(--k);
+    background: var(--lilac); border: var(--bw) solid var(--k); box-shadow: var(--sh);
+    padding: 0 12px 4px; margin-top: 6px; transform: rotate(-1deg);
+}
+
+/* Bands: dark → dotted cream canvas, cream → white, soft → pale lilac.
+   Thick rules between bands instead of soft color changes. */
+#site .band-dark { background-color: var(--bg); background-image: var(--dots); background-size: 44px 44px; background-position: 22px 22px; }
+#site .band + .band { border-top: var(--bw) solid var(--k); }
+
+/* The soft diagonal stripe decorations belonged to the old look; hidden in this style */
+#site .stripe-mark { display: none; }
+
+/* Nav */
+#site nav { background: var(--bg); backdrop-filter: none; border-bottom: var(--bw) solid var(--k); }
+#site .nav-logo { font-family: var(--display); font-weight: 400; letter-spacing: 0.04em; opacity: 1; }
+#site .nav-links a { font-weight: 600; }
+/* The logo mark file is light (made for the old dark nav); render it solid black on cream */
+#site .nav-logo-mark { filter: brightness(0); }
+#site .nav-links a.active, #site .nav-links a:hover { color: var(--purple); text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+
+/* Buttons: primary = yellow sticker, secondary = white sticker.
+   Both press down when clicked. */
+#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn) {
+    border: var(--bw) solid var(--k); border-radius: 8px; box-shadow: var(--sh-sm);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s;
+}
+#site :is(.btn-primary, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn) { background: var(--yellow); color: var(--k); }
+#site :is(.btn-secondary) { background: #fff; color: var(--k); border-color: var(--k); }
+#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn):hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--k); color: var(--k); }
+#site :is(.btn-primary, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn):hover { background: var(--yellow); }
+#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn):active { transform: translate(3px, 3px); box-shadow: none; }
+#site .nav-links a.nav-cta { text-decoration: none; }
+#site .nav-links a.nav-cta.active { box-shadow: var(--sh-sm); background: var(--lilac); }
+
+/* Eyebrows: small lilac stickers */
+#site .eyebrow {
+    background: var(--lilac); color: var(--k); border: 2.5px solid var(--k); border-radius: 0;
+    box-shadow: var(--sh-sm); font-weight: 800; padding: 6px 12px 5px;
+}
+
+/* Cards: white panels with black outlines and hard shadows */
+#site :is(.services-teaser-card, .process-card, .offer-card, .featured-card, .teams-get-card,
+    .explore-card, .phase-card, .fit-col, .testimonial-placeholder, .custom-tier, .process-step,
+    .contact-card, .policy-card, .highlight-box, .study-summary-card, .study-cta-card,
+    .recognition-card, .highlight-card, .mammoth-card, .tsk-next, .intake-card, .bottom-cta, .principle-list li) {
+    background: #fff; color: var(--k); border: var(--bw) solid var(--k); border-radius: 0; box-shadow: var(--sh);
+}
+#site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card) { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+@media (hover: hover) {
+    #site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card):hover { transform: translate(-3px, -3px); box-shadow: var(--sh-lg); }
+}
+
+/* Images and image tiles: outlined, hard shadow, square corners */
+#site :is(.hero-image, .philosophy-image, .design-img-card, .gallery-tile, .featured-card-image, .offer-image,
+    .study-hero-image, .study-image, .signature-image, .story-image, .nick-portrait, .portrait-card,
+    .hero-portrait, .recognition-image, .app-tile) {
+    border: var(--bw) solid var(--k); border-radius: 0; box-shadow: var(--sh);
+}
+#site :is(.featured-card-image, .offer-image) { box-shadow: none; border-width: 0 0 var(--bw) 0; }
+#site :is(.hero-image, .philosophy-image, .design-img-card, .gallery-tile, .featured-card-image, .offer-image,
+    .study-hero-image, .study-image, .signature-image, .story-image, .nick-portrait, .portrait-card, .hero-portrait, .recognition-image) img { border-radius: 0; }
+
+/* Colored header strip on card sets (like the /resume stats) */
+#site :is(.services-teaser-card, .process-card, .phase-card, .process-step, .principle-list li) { border-top-width: 14px; }
+#site :is(.services-teaser-card, .process-card, .phase-card, .process-step, .principle-list li):nth-child(4n+1) { border-top-color: var(--yellow); }
+#site :is(.services-teaser-card, .process-card, .phase-card, .process-step, .principle-list li):nth-child(4n+2) { border-top-color: var(--sky); }
+#site :is(.services-teaser-card, .process-card, .phase-card, .process-step, .principle-list li):nth-child(4n+3) { border-top-color: var(--pink); }
+#site :is(.services-teaser-card, .process-card, .phase-card, .process-step, .principle-list li):nth-child(4n+4) { border-top-color: var(--mint); }
+#site :is(.services-teaser-card, .process-card, .phase-card, .process-step, .principle-list li) { position: relative; }
+#site :is(.services-teaser-card, .process-card, .phase-card, .process-step, .principle-list li)::before {
+    content: ''; position: absolute; left: calc(-1 * var(--bw)); right: calc(-1 * var(--bw)); top: -14px; height: 14px;
+    border: var(--bw) solid var(--k); border-bottom-width: 2.5px; pointer-events: none;
+}
+
+/* Small badges on images (Case Study, Winner, Top 8): yellow stickers */
+#site :is(.featured-card-image .badge, .gallery-tile-badge) {
+    background: var(--yellow); color: var(--k); border: 2px solid var(--k); border-radius: 0; box-shadow: 2px 2px 0 var(--k);
+}
+#site .featured-card::before { display: none; }
+#site .study-meta-honor { background: var(--yellow); color: var(--k); border: 2.5px solid var(--k); border-radius: 0; box-shadow: var(--sh-sm); font-weight: 800; }
+
+/* Step numbers: chunky purple instead of thin monospace */
+#site :is(.process-num, .step-num, .phase-num) { font-family: var(--display); font-weight: 400; color: var(--purple); font-size: 28px; }
+
+/* Pull quotes: yellow callout */
+#site .pull-quote { background: var(--yellow); color: var(--k); border: var(--bw) solid var(--k); border-radius: 0; box-shadow: var(--sh); font-weight: 600; }
+
+/* Hero images get one playful tilt per page; they straighten on hover.
+   Uses the standalone rotate/translate properties so page entrance
+   animations (which animate transform) don't cancel the tilt. */
+#site :is(.hero-image, .hero-portrait, .about-hero .portrait-card) { rotate: 1.5deg; transition: rotate 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease; }
+@media (hover: hover) {
+    #site :is(.hero-image, .hero-portrait, .about-hero .portrait-card):hover { rotate: 0deg; translate: -2px -2px; box-shadow: var(--sh-lg); }
+}
+
+/* Forms */
+#site .intake-card { padding: 40px; }
+#site .field :is(input, textarea) { border: 2.5px solid var(--k); border-radius: 0; background: #fff; }
+#site .field :is(input, textarea):focus { border-color: var(--purple); box-shadow: var(--sh-sm); }
+#site .form-divider { height: var(--bw); background: var(--k); }
+
+/* Footer: black anchor band */
+#site .footer { background: var(--k); color: #fbf6ec; border-top: var(--bw) solid var(--k); }
+#site .footer :is(a, p, span) { color: #fbf6ec; }
+#site .footer .footer-email { color: var(--lilac); }
+#site .footer .maker-mark-icon { filter: invert(1); }
+
+/* Mobile menu panel */
+@media (max-width: 1024px) {
+    #site .nav-links { border-bottom: var(--bw) solid var(--k); box-shadow: none; background: var(--bg); }
+    #site .nav-links a { border-bottom: 1.5px solid rgba(17, 17, 17, 0.15); }
+    #site .nav-toggle span { background: var(--k); height: 3px; }
 }

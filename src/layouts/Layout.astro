@@ -8,9 +8,10 @@ interface Props {
 	path?: string; // used to mark the current nav link active, e.g. "/about"
 	copyrightName?: string; // privacy.astro uses "IslandTwig Studios LLC", every other page just "IslandTwig Studios"
 	hideNav?: boolean; // standalone landing pages (lead magnets) skip the site nav on purpose — fewer exits off the page
+	ogImage?: string; // link-preview image path; defaults to the site-wide card
 }
 
-const { title, description, ogType = 'website', path = '', copyrightName = 'IslandTwig Studios', hideNav = false } = Astro.props;
+const { title, description, ogType = 'website', path = '', copyrightName = 'IslandTwig Studios', hideNav = false, ogImage = '/images/og-card.jpg' } = Astro.props;
 
 const navItems = [
 	{ href: '/', label: 'Home' },
@@ -34,11 +35,17 @@ const navItems = [
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content={ogType} />
 		<meta property="og:url" content={`https://islandtwigstudios.com${path}`} />
+		<meta property="og:image" content={`https://islandtwigstudios.com${ogImage}`} />
+		<meta property="og:image:width" content="2400" />
+		<meta property="og:image:height" content="1260" />
+		<meta property="og:image:alt" content="IslandTwig Studios: branding for your next chapter" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content={`https://islandtwigstudios.com${ogImage}`} />
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@300&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@300&display=swap"
 			rel="stylesheet"
 		/>
 		<slot name="head" />
@@ -47,7 +54,7 @@ const navItems = [
 		<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6a34cfa780bd40efae643f14cefb6a90"}' is:inline></script>
 		<!-- End Cloudflare Web Analytics -->
 	</head>
-	<body>
+	<body id="site" class="neo">
 		{!hideNav && (
 			<nav>
 				<a href="/" class="nav-logo" aria-label="IslandTwig Studios — Home">
