@@ -246,6 +246,22 @@ const jsonLd = {
 		</Band>
 	)}
 
+	<!-- WHO YOU'LL WORK WITH -->
+	<Band variant="dark" class="nick-band">
+		<div class="nick-split">
+			<div class="nick-text">
+				<Eyebrow>Who you'll work with</Eyebrow>
+				<h2>I&rsquo;m Nick.</h2>
+				<p>IslandTwig Studios is just me, a designer in Salem, Utah. You work directly with me from the first call to the final files. No account managers, no handoffs.</p>
+				<p>Before design, I spent years in software support and customer success, so you can count on clear timelines, fast replies, and no surprises.</p>
+				<Button href="/about" variant="secondary">More about me</Button>
+			</div>
+			<div class="nick-photo">
+				<img src="/images/ProfilePic.JPEG" alt="Nick Holmquist" loading="lazy" />
+			</div>
+		</div>
+	</Band>
+
 	<!-- CLOSING CTA -->
 	<Band variant="soft" class="closing-cta">
 		<svg slot="decoration" class="stripe-mark" style="bottom: 20px; left: 20px; width: 220px; height: 220px; opacity: 0.45;" viewBox="0 0 200 200">
@@ -257,7 +273,7 @@ const jsonLd = {
 		</svg>
 		<h2>Ready for your next chapter?</h2>
 		<p>You don't need to have everything figured out. You just need to know you're ready for something better. Tell me where you're at, and we'll figure out the rest together.</p>
-		<Button href="/next-chapter-session">Start Your Next Chapter</Button>
+		<Button href="/contact">Let's Work Together</Button>
 	</Band>
 
 	<!-- LIGHTBOX -->
@@ -359,6 +375,7 @@ const jsonLd = {
 	:global(.process-band) { padding: 80px 0; }
 	:global(.work-band) { padding: 80px 0 56px; }
 	:global(.closing-cta) { padding: 96px 0; text-align: center; }
+	:global(.nick-band) { padding: 80px 0; }
 
 	/* ═══ HERO ═══ */
 
@@ -697,6 +714,32 @@ const jsonLd = {
 
 	.design-row .design-img-card img { aspect-ratio: 4 / 3; }
 
+	/* ═══ WHO YOU'LL WORK WITH ═══
+	   Headshot gets the shared outlined-image look via .nick-portrait's
+	   sibling entry (.nick-photo) in global.css's image list. */
+	.nick-split {
+		display: grid;
+		grid-template-columns: 1.3fr 0.7fr;
+		gap: 48px;
+		align-items: center;
+	}
+	.nick-text { max-width: 600px; }
+	.nick-text h2 {
+		font-size: var(--fs-h2);
+		line-height: 1.25;
+		color: var(--text-strong);
+		margin-bottom: 20px;
+	}
+	.nick-text p {
+		font-size: var(--fs-body-lg);
+		line-height: 1.7;
+		color: var(--text-dim);
+		margin-bottom: 18px;
+	}
+	.nick-text :global(.btn) { margin-top: 8px; }
+	.nick-photo { max-width: 340px; justify-self: center; overflow: hidden; }
+	.nick-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+
 	/* ═══ CLOSING CTA ═══ */
 
 	:global(.closing-cta) h2 {
@@ -798,6 +841,8 @@ const jsonLd = {
 		.philosophy { max-width: none; }
 		.philosophy-image { max-width: 480px; margin: 8px auto 0; }
 		.proof-strip { grid-template-columns: 1fr; gap: 14px; }
+		.nick-split { grid-template-columns: 1fr; }
+		.nick-photo { order: -1; max-width: 280px; justify-self: start; }
 	}
 
 	@media (max-width: 768px) {
@@ -807,6 +852,7 @@ const jsonLd = {
 		:global(.philosophy-band) { padding: 56px 0; }
 		:global(.work-band) { padding: 56px 0 40px; }
 		:global(.closing-cta) { padding: 72px 0; }
+		:global(.nick-band) { padding: 56px 0; }
 	}
 
 	@media (max-width: 560px) {

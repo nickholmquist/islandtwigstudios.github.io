@@ -498,7 +498,34 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.intake-card .btn { margin-top: 8px; }
+.intake-card :is(.btn, .submit-btn) { margin-top: 8px; }
+
+/* Intake form submit button (Services and /contact). */
+.submit-btn {
+    background: var(--accent-warm);
+    color: var(--btn-primary-text);
+    border: none;
+    padding: 13px 26px;
+    border-radius: 100px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.submit-btn:hover {
+    background: var(--bg);
+    color: var(--text-on-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-warm) 30%, transparent);
+}
+
+.submit-btn svg { width: 14px; height: 14px; }
 
 /* Reply-time and text-me lines directly under each intake form's submit button */
 .form-reply { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
@@ -592,12 +619,12 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 /* Images and image tiles: outlined, hard shadow, square corners */
 #site :is(.hero-image, .philosophy-image, .design-img-card, .gallery-tile, .featured-card-image, .offer-image,
     .study-hero-image, .study-image, .signature-image, .story-image, .nick-portrait, .portrait-card,
-    .hero-portrait, .recognition-image, .app-tile) {
+    .hero-portrait, .recognition-image, .app-tile, .nick-photo) {
     border: var(--bw) solid var(--k); border-radius: 0; box-shadow: var(--sh);
 }
 #site :is(.featured-card-image, .offer-image) { box-shadow: none; border-width: 0 0 var(--bw) 0; }
 #site :is(.hero-image, .philosophy-image, .design-img-card, .gallery-tile, .featured-card-image, .offer-image,
-    .study-hero-image, .study-image, .signature-image, .story-image, .nick-portrait, .portrait-card, .hero-portrait, .recognition-image) img { border-radius: 0; }
+    .study-hero-image, .study-image, .signature-image, .story-image, .nick-portrait, .portrait-card, .hero-portrait, .recognition-image, .nick-photo) img { border-radius: 0; }
 
 /* Colored header strip on card sets (like the /resume stats) */
 #site :is(.services-teaser-card, .process-card, .phase-card, .process-step, .principle-list li) { border-top-width: 14px; }
@@ -634,6 +661,7 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 
 /* Forms */
 #site .intake-card { padding: 40px; }
+@media (max-width: 480px) { #site .intake-card { padding: 22px; } }
 #site .field :is(input, textarea) { border: 2.5px solid var(--k); border-radius: 0; background: #fff; }
 #site .field :is(input, textarea):focus { border-color: var(--purple); box-shadow: var(--sh-sm); }
 #site .form-divider { height: var(--bw); background: var(--k); }

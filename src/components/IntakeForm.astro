@@ -1,0 +1,80 @@
+---
+// The intake form: posts to Formspree, shows a success or error message
+// in place, and never leaves the page. Used on /contact, /services and
+// /next-chapter-session. Each page passes its own submit button as the
+// default slot (it must be a <button type="submit">). Fields live in
+// IntakeFields.astro; card and field styles live in global.css.
+import IntakeFields from './IntakeFields.astro';
+import { site } from '../data/site';
+---
+
+<form class="intake-card" id="intake-form" action="https://formspree.io/f/mgojdjre" method="POST">
+
+	<IntakeFields />
+
+	<!-- Honeypot: hidden from humans, catches bots -->
+	<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+	<slot />
+
+	<div class="form-reply">
+		<p>I&rsquo;ll reply within 24 hours with a couple of times for a free 30-minute call.</p>
+		<p>Prefer to text? <a href={`sms:${site.phoneE164}`}>{site.phoneDisplay}</a></p>
+	</div>
+
+	<div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+</form>
+
+<script>
+	(function () {
+		const form = document.getElementById('intake-form') as HTMLFormElement | null;
+		if (!form) return;
+		const status = document.getElementById('form-status');
+		const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+		const originalBtnHTML = btn.innerHTML;
+		if (!status) return;
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			btn.innerHTML = 'Sending...';
+			btn.disabled = true;
+			btn.style.opacity = '0.7';
+			status.className = 'form-status';
+
+			fetch(form.action, {
+				method: 'POST',
+				body: new FormData(form),
+				headers: { Accept: 'application/json' },
+			})
+				.then(function (response) {
+					if (response.ok) {
+						form.reset();
+						status.className = 'form-status success show';
+						status.textContent = "Thanks! I'll be in touch within 24 hours.";
+						btn.innerHTML = originalBtnHTML;
+						btn.disabled = false;
+						btn.style.opacity = '1';
+					} else {
+						response.json().then(function (d) {
+							let msg = 'Something went wrong. Please email hello@islandtwigstudios.com directly.';
+							if (d && d.errors && d.errors.length) {
+								msg = d.errors.map((er: { message: string }) => er.message).join(', ');
+							}
+							status.className = 'form-status error show';
+							status.textContent = msg;
+							btn.innerHTML = originalBtnHTML;
+							btn.disabled = false;
+							btn.style.opacity = '1';
+						});
+					}
+				})
+				.catch(function () {
+					status.className = 'form-status error show';
+					status.textContent = 'Something went wrong. Please email hello@islandtwigstudios.com directly.';
+					btn.innerHTML = originalBtnHTML;
+					btn.disabled = false;
+					btn.style.opacity = '1';
+				});
+		});
+	})();
+</script>

@@ -1,0 +1,72 @@
+---
+// Short, form-first contact page. The "Let's work together" buttons land
+// here, and it's the link to use on the Google profile, Instagram bio and
+// business cards.
+import Layout from '../layouts/Layout.astro';
+import Band from '../components/Band.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import IntakeForm from '../components/IntakeForm.astro';
+import { site } from '../data/site';
+---
+
+<Layout
+	title="Let's Work Together | IslandTwig Studios, Nick Holmquist"
+	description="Tell me about your business, team or organization. I'll reply within 24 hours with a couple of times for a free 30-minute call."
+	path="/contact"
+>
+	<Band variant="dark" class="contact-band">
+		<div class="contact-col">
+			<Eyebrow>Contact</Eyebrow>
+			<h1>Let&rsquo;s work together.</h1>
+			<p class="contact-lead">Tell me a little about what you&rsquo;re building. Whether you need a logo, a full identity, or merch and graphics for the brand you already have, this is the place to start.</p>
+
+			<div id="start">
+				<IntakeForm>
+					<button type="submit" class="submit-btn">
+						Let's Get Started
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+					</button>
+				</IntakeForm>
+			</div>
+
+			<p class="contact-alt">Rather skip the form? Email <a href={`mailto:${site.email}`}>{site.email}</a> or call or text <a href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a>.</p>
+		</div>
+	</Band>
+</Layout>
+
+<style>
+	/* Band's own <section> carries Band's scope id, so this needs :global(). */
+	:global(.contact-band) { padding: 56px 0 80px; }
+
+	.contact-col { max-width: 760px; margin: 0 auto; }
+
+	h1 {
+		font-size: var(--fs-h1);
+		line-height: 1.1;
+		color: var(--text-strong);
+		margin-bottom: 14px;
+	}
+
+	.contact-lead {
+		font-size: var(--fs-body-lg);
+		line-height: 1.6;
+		color: var(--text-dim);
+		max-width: 600px;
+		margin-bottom: 32px;
+	}
+
+	#start { scroll-margin-top: 96px; }
+
+	.contact-alt {
+		margin-top: 28px;
+		font-size: var(--fs-small);
+		line-height: 1.6;
+		color: var(--text-dim);
+	}
+	.contact-alt a { color: var(--accent); font-weight: 600; text-decoration: none; }
+	.contact-alt a:hover { text-decoration: underline; }
+
+	@media (max-width: 768px) {
+		:global(.contact-band) { padding: 32px 0 56px; }
+	}
+</style>

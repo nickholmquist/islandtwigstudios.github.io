@@ -1,8 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import OfferCard from '../components/OfferCard.astro';
-import IntakeFields from '../components/IntakeFields.astro';
-import { site } from '../data/site';
+import IntakeForm from '../components/IntakeForm.astro';
 import Testimonial from '../components/Testimonial.astro';
 import { testimonials, isReady } from '../data/testimonials';
 ---
@@ -124,83 +123,18 @@ import { testimonials, isReady } from '../data/testimonials';
 			<h2>Ready to start your next chapter?</h2>
 			<p class="lead">Tell me what you're working on. Anything you can share helps me get back to you with something useful instead of a generic reply.</p>
 
-			<form class="intake-card" id="intake-form" action="https://formspree.io/f/mgojdjre" method="POST">
-
-				<IntakeFields />
-
-				<!-- Honeypot: hidden from humans, catches bots -->
-				<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
+			<IntakeForm>
 				<div class="submit-row">
 					<button type="submit" class="submit-btn">
 						Let's Get Started
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
 					</button>
 				</div>
-				<div class="form-reply">
-					<p>I&rsquo;ll reply within 24 hours with a couple of times for a free 30-minute call.</p>
-					<p>Prefer to text? <a href={`sms:${site.phoneE164}`}>{site.phoneDisplay}</a></p>
-				</div>
-
-				<div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-
-			</form>
+			</IntakeForm>
 		</section>
 	</div>
 	</section>
 
-	<script>
-		(function () {
-			const form = document.getElementById('intake-form') as HTMLFormElement | null;
-			const status = document.getElementById('form-status');
-			if (!form || !status) return;
-
-			form.addEventListener('submit', function (e) {
-				e.preventDefault();
-				const btn = form.querySelector('.submit-btn') as HTMLButtonElement;
-				const originalBtnHTML = btn.innerHTML;
-				btn.disabled = true;
-				btn.style.opacity = '0.6';
-				btn.textContent = 'Sending...';
-
-				const data = new FormData(form);
-				fetch(form.action, {
-					method: 'POST',
-					body: data,
-					headers: { Accept: 'application/json' },
-				})
-					.then(function (response) {
-						if (response.ok) {
-							form.reset();
-							status.className = 'form-status success show';
-							status.textContent = "Thanks! I'll be in touch within 24 hours.";
-							btn.innerHTML = originalBtnHTML;
-							btn.disabled = false;
-							btn.style.opacity = '1';
-						} else {
-							response.json().then(function (d) {
-								let msg = 'Something went wrong. Please email hello@islandtwigstudios.com directly.';
-								if (d && d.errors && d.errors.length) {
-									msg = d.errors.map((er: { message: string }) => er.message).join(', ');
-								}
-								status.className = 'form-status error show';
-								status.textContent = msg;
-								btn.innerHTML = originalBtnHTML;
-								btn.disabled = false;
-								btn.style.opacity = '1';
-							});
-						}
-					})
-					.catch(function () {
-						status.className = 'form-status error show';
-						status.textContent = 'Something went wrong. Please email hello@islandtwigstudios.com directly.';
-						btn.innerHTML = originalBtnHTML;
-						btn.disabled = false;
-						btn.style.opacity = '1';
-					});
-			});
-		})();
-	</script>
 </Layout>
 
 <style>
@@ -526,31 +460,7 @@ import { testimonials, isReady } from '../data/testimonials';
 		flex-wrap: wrap;
 	}
 
-	.submit-btn {
-		background: var(--accent-warm);
-		color: var(--btn-primary-text);
-		border: none;
-		padding: 13px 26px;
-		border-radius: 100px;
-		font-family: 'Plus Jakarta Sans', sans-serif;
-		font-size: var(--fs-small);
-		font-weight: 700;
-		letter-spacing: 0.02em;
-		cursor: pointer;
-		transition: all 0.25s ease;
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-	}
-
-	.submit-btn:hover {
-		background: var(--bg);
-		color: var(--text-on-dark);
-		transform: translateY(-1px);
-		box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-warm) 30%, transparent);
-	}
-
-	.submit-btn svg { width: 14px; height: 14px; }
+	/* .submit-btn lives in global.css (shared with /contact). */
 
 	.submit-note {
 		font-size: var(--fs-caption);
@@ -591,6 +501,5 @@ import { testimonials, isReady } from '../data/testimonials';
 		.content { padding: 0 20px; }
 		.header { padding-top: 32px; }
 		.process-grid { grid-template-columns: 1fr; }
-		.intake-card { padding: 22px; }
 	}
 </style>
