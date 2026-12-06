@@ -67,6 +67,8 @@ const navItems = [
 					<span class="nav-logo-text">IslandTwig Studios</span>
 					<img class="nav-logo-mark" src="/images/brand/islandtwig-logo-black.png" alt="IslandTwig Studios" />
 				</a>
+				<!-- Phones and tablets only: keeps the main call to action visible in the bar instead of inside the closed menu -->
+				<a href="/contact" class="nav-cta-bar">Let's Work Together</a>
 				<button class="nav-toggle" aria-label="Menu" aria-expanded="false">
 					<span></span><span></span><span></span>
 				</button>
@@ -76,7 +78,7 @@ const navItems = [
 							<a href={item.href} class={item.href === path ? 'active' : ''}>{item.label}</a>
 						</li>
 					))}
-					<li><a href="/next-chapter-session" class:list={['nav-cta', path === '/next-chapter-session' && 'active']}>Start Your Next Chapter</a></li>
+					<li class="nav-cta-item"><a href="/contact" class:list={['nav-cta', path === '/contact' && 'active']}>Let's Work Together</a></li>
 				</ul>
 			</nav>
 		)}

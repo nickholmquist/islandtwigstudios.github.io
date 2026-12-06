@@ -270,11 +270,16 @@ nav {
 
 .nav-logo-mark {
     display: none;
-    height: 28px;
+    /* The logo file has generous padding around the circle, so it needs a
+       bit more height than the old mark to read at the same size. */
+    height: 38px;
     width: auto;
 }
 
 .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+
+/* Bar copy of the nav CTA, shown only once the links collapse into the menu */
+.nav-cta-bar { display: none; }
 
 .nav-links a {
     color: var(--text);
@@ -393,7 +398,7 @@ nav {
 
 /* Nav's own breakpoint, wider than the page-content 768px breakpoint
    used elsewhere: five plain links (Home, Brand Work, Sports Work,
-   Services, About) plus the "Start Your Next Chapter" button start
+   Services, About) plus the "Let's Work Together" button start
    wrapping mid-nav well before 768px, especially with "Brand Work"/
    "Sports Work" being longer labels than the old single "Work" link.
    Switching to the hamburger here avoids that gap. */
@@ -437,10 +442,15 @@ nav {
 
     .nav-links li:last-child a { border-bottom: none; }
 
-    .nav-links a.nav-cta {
-        display: inline-flex;
-        justify-content: center;
-        margin-top: 10px;
+    /* The CTA moves out of the menu and into the bar itself */
+    .nav-links .nav-cta-item { display: none; }
+    .nav-links li:nth-last-child(2) a { border-bottom: none; }
+    .nav-cta-bar {
+        display: inline-flex; align-items: center;
+        margin-left: auto; margin-right: 16px;
+        padding: 8px 14px;
+        font-size: var(--fs-caption); font-weight: 700;
+        text-decoration: none; white-space: nowrap;
     }
 }
 
@@ -585,16 +595,16 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 
 /* Buttons: primary = yellow sticker, secondary = white sticker.
    Both press down when clicked. */
-#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn) {
+#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .nav-cta-bar, .submit-btn) {
     border: var(--bw) solid var(--k); border-radius: 8px; box-shadow: var(--sh-sm);
     transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s;
 }
-#site :is(.btn-primary, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn) { background: var(--yellow); color: var(--k); }
+#site :is(.btn-primary, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .nav-cta-bar, .submit-btn) { background: var(--yellow); color: var(--k); }
 #site :is(.btn-secondary) { background: #fff; color: var(--k); border-color: var(--k); }
-#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn):hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--k); color: var(--k); }
-#site :is(.btn-primary, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn):hover { background: var(--yellow); }
-#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .submit-btn):active { transform: translate(3px, 3px); box-shadow: none; }
-#site .nav-links a.nav-cta { text-decoration: none; }
+#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .nav-cta-bar, .submit-btn):hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--k); color: var(--k); }
+#site :is(.btn-primary, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .nav-cta-bar, .submit-btn):hover { background: var(--yellow); }
+#site :is(.btn, .btn-signature, .study-cta-pill, .bottom-cta-pill, .nav-links a.nav-cta, .nav-cta-bar, .submit-btn):active { transform: translate(3px, 3px); box-shadow: none; }
+#site :is(.nav-links a.nav-cta, .nav-cta-bar) { text-decoration: none; }
 #site .nav-links a.nav-cta.active { box-shadow: var(--sh-sm); background: var(--lilac); }
 
 /* Eyebrows: small lilac stickers */
