@@ -62,7 +62,6 @@ import { site } from '../data/site';
 						<a href="/next-chapter-session" class="btn btn-primary contact-pill">Start Your Next Chapter</a>
 						<p class="contact-or">Or email me directly at</p>
 						<a href={`mailto:${site.email}`} class="contact-email">{site.email}</a>
-						<p class="contact-or">Or find me on <a href={site.linkedin} class="contact-linkedin">LinkedIn</a>.</p>
 					</div>
 				</div>
 			</div>
@@ -364,11 +363,6 @@ import { site } from '../data/site';
 	}
 
 	.contact-email:hover { color: var(--text-strong); }
-
-	/* LinkedIn line under the email: same link color as the email above it. */
-	.contact-email + .contact-or { margin-top: 14px !important; }
-	.contact-linkedin { color: var(--accent-bright); font-weight: 600; }
-	.contact-linkedin:hover { color: var(--text-strong); }
 
 	/* ═══ ANIMATIONS ═══
 	   fadeUp keyframe itself is shared, defined once in Layout.astro. */

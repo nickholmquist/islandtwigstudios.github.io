@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import GalleryLightbox from '../components/GalleryLightbox.astro';
+import { site } from '../data/site';
 
 // "More Brand & Identity Work" grid. Local business and nonprofit work leads.
 // Each tile opens its image larger in the lightbox.
@@ -121,6 +122,38 @@ const galleryTiles = [
 
 	<section class="design-band-light">
 	<div class="content">
+		<!-- ALSO BUILDING (apps): hidden while site.showApps is false (src/data/site.ts) -->
+		{site.showApps && (
+		<section class="apps-section">
+			<div class="eyebrow gallery-label">Also Building</div>
+			<p class="gallery-desc">Alongside identity work, I build small iOS games and tools in the same considered, tactile style.</p>
+
+			<div class="apps-grid">
+				<a href="https://apps.apple.com/us/app/poppy-popper/id6753832202" class="app-tile t-sage">
+					<img src="/images/appicons/poppy_icon.png" alt="Poppy" class="app-icon-img" />
+					<div class="app-tile-text">
+						<div class="app-tile-name">Poppy</div>
+						<div class="app-tile-status">Available now</div>
+					</div>
+				</a>
+				<a href="https://apps.apple.com/us/app/nine-draw/id6757319447" class="app-tile t-coral">
+					<img src="/images/appicons/nineDraw.png" alt="Nine Draw" class="app-icon-img" />
+					<div class="app-tile-text">
+						<div class="app-tile-name">Nine Draw</div>
+						<div class="app-tile-status">Available</div>
+					</div>
+				</a>
+				<a href="https://apps.apple.com/us/app/midnight-solitaire-card-game/id6759999894" class="app-tile t-sky">
+					<img src="/images/appicons/mnsolitaire.png" alt="Midnight Solitaire" class="app-icon-img" />
+					<div class="app-tile-text">
+						<div class="app-tile-name">Midnight Solitaire</div>
+						<div class="app-tile-status">Available</div>
+					</div>
+				</a>
+			</div>
+		</section>
+		)}
+
 		<!-- BOTTOM CTA -->
 		<a href="/next-chapter-session#start" class="bottom-cta">
 			<div class="bottom-cta-inner">
@@ -607,4 +640,37 @@ const galleryTiles = [
 		.gallery-grid { grid-template-columns: 1fr; }
 		.bottom-cta { padding: 24px; }
 	}
+
+	/* ═══ ALSO BUILDING (apps, secondary) ═══ */
+	.apps-section { margin-bottom: 56px; }
+	.apps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+	.app-tile {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		padding: 12px;
+		text-decoration: none;
+		color: inherit;
+		position: relative;
+		overflow: hidden;
+		transition: all 0.25s ease;
+	}
+	.app-tile::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease; }
+	.app-tile.t-coral::before    { background: radial-gradient(ellipse at 12% 50%, var(--hue-coral-dim), transparent 60%); }
+	.app-tile.t-sky::before      { background: radial-gradient(ellipse at 12% 50%, var(--hue-sky-dim), transparent 60%); }
+	.app-tile.t-warm::before     { background: radial-gradient(ellipse at 12% 50%, var(--accent-warm-dim), transparent 60%); }
+	.app-tile.t-lavender::before { background: radial-gradient(ellipse at 12% 50%, var(--hue-lavender-dim), transparent 60%); }
+	.app-tile.t-sage::before     { background: radial-gradient(ellipse at 12% 50%, var(--accent-dim), transparent 60%); }
+	.app-tile:hover::before { opacity: 1; }
+	.app-tile:hover { border-color: color-mix(in srgb, var(--text) 10%, transparent); transform: translateY(-1px); }
+	.app-tile .app-icon-img, .app-tile .app-icon-placeholder { width: 32px; height: 32px; border-radius: 8px; position: relative; z-index: 1; flex-shrink: 0; font-size: 0.95rem; }
+	.app-icon-placeholder { display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #3a4a3e, #2a3a2e); }
+	.app-tile-text { min-width: 0; position: relative; z-index: 1; }
+	.app-tile-name { font-size: var(--fs-caption); font-weight: 600; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.app-tile-status { font-size: var(--fs-micro); color: var(--accent); font-weight: 500; letter-spacing: 0.02em; }
+	@media (max-width: 900px) { .apps-grid { grid-template-columns: repeat(2, 1fr); } }
+	@media (max-width: 480px) { .apps-grid { grid-template-columns: 1fr; } }
 </style>

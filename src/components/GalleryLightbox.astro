@@ -30,6 +30,11 @@
 		const lbBackdrop = document.getElementById('lightbox-backdrop');
 		if (!lb || !lbImg || !lbName || !lbCat || !lbNote || !lbClose || !lbBackdrop) return;
 
+		// Lift the lightbox out of .page so it layers above the fixed nav
+		// (.page's own stacking context otherwise traps it underneath,
+		// hiding the close button).
+		document.body.appendChild(lb);
+
 		let opener: HTMLElement | null = null;
 
 		function text(el: Element | null) { return el ? (el.textContent ?? '').trim() : ''; }

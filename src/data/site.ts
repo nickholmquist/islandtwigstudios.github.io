@@ -14,8 +14,11 @@ export const site = {
 	country: 'US',
 	instagram: 'https://www.instagram.com/islandtwigstudios',
 	twitter: 'https://twitter.com/islandtwig',
-	// Same URL /resume uses (src/data/resume.ts). TODO: Nick, confirm this is the LinkedIn URL you want on the brand site.
-	linkedin: 'https://www.linkedin.com/in/nickholmquist/',
-	// TODO: Google Business Profile URL. Leave empty until you have it; it is left out of the JSON-LD while empty.
-	googleBusinessProfile: '',
+	googleBusinessProfile: 'https://share.google/Fn5lp48PEuOkZi5MU',
+	// iOS apps are hidden for now, not deleted. Set to true to bring back the
+	// "Also Building" section on /design, the Smart App Banner on the homepage
+	// and the app privacy policy on /privacy. The /poppy page, the
+	// apple-app-site-association file and app-ads.txt are parked in
+	// archive/app-files/ (not served); move them back into public/ too.
+	showApps: false,
 };

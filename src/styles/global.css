@@ -554,8 +554,6 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 #site nav { background: var(--bg); backdrop-filter: none; border-bottom: var(--bw) solid var(--k); }
 #site .nav-logo { font-family: var(--display); font-weight: 400; letter-spacing: 0.04em; opacity: 1; }
 #site .nav-links a { font-weight: 600; }
-/* The logo mark file is light (made for the old dark nav); render it solid black on cream */
-#site .nav-logo-mark { filter: brightness(0); }
 #site .nav-links a.active, #site .nav-links a:hover { color: var(--purple); text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
 
 /* Buttons: primary = yellow sticker, secondary = white sticker.
@@ -644,7 +642,6 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 #site .footer { background: var(--k); color: #fbf6ec; border-top: var(--bw) solid var(--k); }
 #site .footer :is(a, p, span) { color: #fbf6ec; }
 #site .footer .footer-email { color: var(--lilac); }
-#site .footer .maker-mark-icon { filter: invert(1); }
 
 /* Mobile menu panel */
 @media (max-width: 1024px) {

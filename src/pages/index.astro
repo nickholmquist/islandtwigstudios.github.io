@@ -37,8 +37,7 @@ const jsonLd = {
 		addressRegion: site.region,
 		addressCountry: site.country,
 	},
-	// Google Business Profile joins this list once its URL is filled in (src/data/site.ts).
-	sameAs: [site.instagram, site.twitter, site.linkedin, site.googleBusinessProfile].filter(Boolean),
+	sameAs: [site.instagram, site.twitter, site.googleBusinessProfile].filter(Boolean),
 };
 ---
 
@@ -49,6 +48,7 @@ const jsonLd = {
 >
 	<Fragment slot="head">
 		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		{site.showApps && <meta name="apple-itunes-app" content="app-id=6753832202" />}
 	</Fragment>
 
 	<!-- HERO -->
@@ -288,6 +288,9 @@ const jsonLd = {
 			const lbClose = document.getElementById('lightbox-close');
 			const lbBackdrop = document.getElementById('lightbox-backdrop');
 			if (!lb || !lbImg || !lbName || !lbCat || !lbClose || !lbBackdrop) return;
+
+			// Lift the lightbox out of .page so it layers above the fixed nav.
+			document.body.appendChild(lb);
 
 			function openLB(src: string, alt: string, name: string, cat: string) {
 				lbImg!.src = src;

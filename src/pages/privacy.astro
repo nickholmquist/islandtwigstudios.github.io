@@ -1,10 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
 ---
 
 <Layout
 	title="Privacy Policy | IslandTwig Studios, Nick Holmquist"
-	description="How IslandTwig Studios handles privacy across our iOS apps."
+	description={site.showApps ? "How IslandTwig Studios handles privacy across our iOS apps." : "How the IslandTwig Studios website handles your information."}
 	path="/privacy"
 	copyrightName="IslandTwig Studios LLC"
 >
@@ -12,18 +13,20 @@ import Layout from '../layouts/Layout.astro';
 	<div class="content">
 
 		<header class="hero">
-			<img src="/images/appicons/islandtwig.png" alt="IslandTwig Studios" class="logo" />
+			<img src="/images/brand/islandtwig-logo-black.png" alt="IslandTwig Studios" class="logo" />
 			<div class="hero-text">
 				<h1>Privacy Policy</h1>
 				<p class="tagline">IslandTwig Studios LLC</p>
-				<p class="last-updated">Last updated May 16, 2026</p>
+				<p class="last-updated">Last updated {site.showApps ? "May 16, 2026" : "December 6, 2026"}</p>
 			</div>
 		</header>
 
 		<div class="divider"></div>
 
 		<div class="policy-card">
-
+			{site.showApps ? (
+				<Fragment>
+			<!-- App privacy policy: hidden while site.showApps is false (src/data/site.ts) -->
 			<h2>Apps Covered by This Policy</h2>
 			<p>This privacy policy applies to the following mobile applications developed by IslandTwig Studios:</p>
 			<ul>
@@ -138,7 +141,49 @@ import Layout from '../layouts/Layout.astro';
 
 			<h2>Consent</h2>
 			<p>By using any of our apps, you agree to this Privacy Policy.</p>
+				</Fragment>
+			) : (
+				<Fragment>
+			<!-- Website privacy policy (shown while the apps are hidden). Drafted Dec 2026 from what the site actually uses. TODO Nick: read it over before pushing. -->
+			<h2>Overview</h2>
+			<p>This policy covers islandtwigstudios.com, the website of IslandTwig Studios LLC. It explains what information the site collects, why, and who handles it.</p>
 
+			<h2>Information You Send Me</h2>
+			<p><strong>Contact forms:</strong> When you fill out the form on the Services or Next Chapter Session page, the details you enter (your name, email, business or organization, the kind of project you need, and your message) are sent to me by email through Formspree, a form-handling service. I use them only to reply to you and to plan your project.</p>
+			<p><strong>The Team's Social Kit:</strong> When you request the free kit, your email address is added to my mailing list, which is run by Brevo. You can unsubscribe from any email using the link at the bottom of it.</p>
+			<p><strong>Email, calls and texts:</strong> If you email, call or text me, I keep that conversation so I can follow up on your project.</p>
+
+			<h2>Analytics</h2>
+			<p>The site uses Cloudflare Web Analytics to count visits and see which pages are read. It does not use cookies and does not track you across other websites.</p>
+
+			<h2>Fonts</h2>
+			<p>The site loads its fonts from Google Fonts, so your browser connects to Google's servers when a page loads.</p>
+
+			<div class="highlight-box">
+				<p><strong>I do not:</strong></p>
+				<ul>
+					<li>Sell your information</li>
+					<li>Use advertising or tracking cookies</li>
+					<li>Share your details with anyone except the services named above, which handle them on my behalf</li>
+				</ul>
+			</div>
+
+			<h2>Your Choices</h2>
+			<p>You can ask me to show you or delete the information you've sent me at any time. Email <a href={`mailto:${site.email}`}>{site.email}</a> and I'll take care of it.</p>
+
+			<h2>Third-Party Services</h2>
+			<p><strong>Formspree:</strong> <a href="https://formspree.io/legal/privacy-policy">formspree.io/legal/privacy-policy</a></p>
+			<p><strong>Brevo:</strong> <a href="https://www.brevo.com/legal/privacypolicy/">brevo.com/legal/privacypolicy</a></p>
+			<p><strong>Cloudflare:</strong> <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a></p>
+			<p><strong>Google Fonts:</strong> <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></p>
+
+			<h2>Changes to This Policy</h2>
+			<p>If this policy changes, the new version will be posted on this page with an updated date.</p>
+
+			<h2>Contact</h2>
+			<p>Questions about this policy? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+				</Fragment>
+			)}
 		</div>
 	</div>
 	</section>
