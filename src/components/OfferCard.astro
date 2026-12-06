@@ -11,9 +11,10 @@ interface Props {
 	listItems?: string[];
 	footnote?: string;
 	href?: string;
+	price?: string;
 }
 
-const { image, imageAlt, name, tagline, description, listLabel, listItems, footnote, href } = Astro.props;
+const { image, imageAlt, name, tagline, description, listLabel, listItems, footnote, href, price } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
@@ -23,6 +24,7 @@ const Tag = href ? 'a' : 'div';
 	</div>
 	<div class="offer-inner">
 		<h3 class="offer-name">{name}</h3>
+		{price && <p class="price-tag">{price}</p>}
 		{tagline && <p class="offer-tagline">{tagline}</p>}
 		{description && <p class="offer-desc">{description}</p>}
 		{listItems && listItems.length > 0 && (

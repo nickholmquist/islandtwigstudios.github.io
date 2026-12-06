@@ -22,3 +22,11 @@ export const site = {
 	// archive/app-files/ (not served); move them back into public/ too.
 	showApps: false,
 };
+
+// Starting prices, shown on /services and the Next Chapter Session's three
+// paths. Change them here. Every project is still quoted after the call.
+export const prices = {
+	logo: 'Starting at $200',
+	identity: 'Starting at $800',
+	elevate: 'Custom quote',
+};

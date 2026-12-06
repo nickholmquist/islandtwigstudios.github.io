@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import OfferCard from '../components/OfferCard.astro';
+import { prices } from '../data/site';
 import IntakeForm from '../components/IntakeForm.astro';
 ---
 
@@ -140,6 +141,7 @@ import IntakeForm from '../components/IntakeForm.astro';
 					image="/images/services/tier-logo.jpg"
 					imageAlt="Custom logo mark, an example of Logo Design work"
 					name="Logo Design"
+					price={prices.logo}
 					description="A meaningful logo identity built around your story."
 				/>
 				<OfferCard
@@ -147,6 +149,7 @@ import IntakeForm from '../components/IntakeForm.astro';
 					image="/images/services/tier-identity.jpg"
 					imageAlt="Logo mark, color palette, and type system"
 					name="Brand Identity"
+					price={prices.identity}
 					description="A complete identity system for brands entering a new chapter."
 				/>
 				<OfferCard
@@ -154,6 +157,7 @@ import IntakeForm from '../components/IntakeForm.astro';
 					image="/images/services/tier-system.jpg"
 					imageAlt="Brand identity applied across secondary marks, jerseys, and merchandise"
 					name="Elevate the Identity"
+					price={prices.elevate}
 					description="Bring your identity into merchandise, social graphics, and beyond."
 				/>
 			</div>
