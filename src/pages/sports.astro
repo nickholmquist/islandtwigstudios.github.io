@@ -43,6 +43,7 @@ const galleryTiles = [
 				<div class="availability-bar">Available for new projects</div>
 			</div>
 			<div class="header-right">
+				<a href="/next-chapter-session" class="btn btn-primary">Start Your Next Chapter</a>
 				<a href="/services" class="btn btn-secondary">See services</a>
 			</div>
 		</header>
@@ -231,10 +232,12 @@ const galleryTiles = [
 		50% { opacity: 0.6; box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 80%, transparent); }
 	}
 
+	/* Primary + secondary stacked; stretch makes both match the wider one. */
 	.header-right {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-end;
+		align-items: stretch;
+		gap: 14px;
 		flex-shrink: 0;
 		padding-bottom: 4px;
 	}
