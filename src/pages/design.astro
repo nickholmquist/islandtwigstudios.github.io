@@ -33,6 +33,7 @@ const galleryTiles = [
 				<div class="availability-bar">Available for new projects</div>
 			</div>
 			<div class="header-right">
+				<a href="/next-chapter-session" class="btn btn-primary">Start Your Next Chapter</a>
 				<a href="/services" class="btn btn-secondary">See services</a>
 			</div>
 		</header>
@@ -241,10 +242,12 @@ const galleryTiles = [
 		50% { opacity: 0.6; box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 80%, transparent); }
 	}
 
+	/* Primary + secondary stacked; stretch makes both match the wider one. */
 	.header-right {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-end;
+		align-items: stretch;
+		gap: 14px;
 		flex-shrink: 0;
 		padding-bottom: 4px;
 	}
@@ -625,7 +628,7 @@ const galleryTiles = [
 
 	@media (max-width: 900px) {
 		.page-header { flex-direction: column; align-items: flex-start; gap: 20px; }
-		.header-right { align-items: flex-start; }
+		.header-right { align-self: flex-start; }
 		.featured-grid { grid-template-columns: 1fr; }
 		.gallery-grid { grid-template-columns: repeat(3, 1fr); }
 	}
