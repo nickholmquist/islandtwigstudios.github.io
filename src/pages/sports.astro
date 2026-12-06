@@ -2,10 +2,33 @@
 import Layout from '../layouts/Layout.astro';
 import Band from '../components/Band.astro';
 import Button from '../components/Button.astro';
+import GalleryLightbox from '../components/GalleryLightbox.astro';
+
+// "More Sports Work" grid. Each tile opens its image larger in the lightbox.
+// `note` is an optional line under the title (shown on hover and in the
+// lightbox). It stays hidden while empty or while it still says TODO.
+const galleryTiles = [
+	{ img: '/images/gallery/roadrunners.jpg', alt: 'Utah Roadrunners concept', name: 'Utah Roadrunners', cat: 'Sports Identity · Hockey' },
+	{ img: '/images/gallery/florida-alliance.jpg', alt: 'Florida Alliance jerseys', name: 'Florida Alliance', cat: 'Jersey Design · Hockey' },
+	{
+		img: '/images/gallery/magic-city-edition.jpg', alt: 'Orlando Magic City Edition concept', name: 'Orlando Magic City Edition', cat: 'Sports Identity · Basketball', badge: 'Winner',
+		// TODO: contest name, who ran it, and year. Suggested format: "Winner: [contest name] by [organizer], [year]"
+		note: 'TODO',
+	},
+	{
+		img: '/images/gallery/rainbow-warriors.jpg', alt: 'Hawaii Rainbow Warriors concept', name: 'Hawaii Rainbow Warriors', cat: 'Sports Identity · Basketball', badge: 'Top 8',
+		// TODO: contest name, who ran it, and year. Suggested format: "Top 8: [contest name] by [organizer], [year]"
+		note: 'TODO',
+	},
+	{ img: '/images/gallery/tsu-armadillos.jpg', alt: 'TSU Armadillos concept', name: 'TSU Armadillos', cat: 'Sports Identity · Collegiate' },
+	{ img: '/images/gallery/BoltsUpdated_1.jpg', alt: 'Utah Bolts MLB concept updated', name: 'Utah Bolts', cat: 'Sports Identity · Baseball', full: '/images/gallery/BoltsUpdated_2.jpg', fullAlt: 'Utah Bolts jersey concepts' },
+	{ img: '/images/gallery/jazz-city-edition.jpg', alt: 'Utah Jazz City Edition concept', name: 'Utah Jazz City Edition', cat: 'Sports Identity · Basketball' },
+	{ img: '/images/gallery/ogden-raptors.png', alt: 'Ogden Raptors logo redesign, before and after', name: 'Ogden Raptors', cat: 'Sports Identity · Logo Redesign' },
+].map((t) => ({ ...t, note: t.note && !t.note.includes('TODO') ? t.note : '' }));
 ---
 
 <Layout
-	title="Sports Identity Design — IslandTwig Studios"
+	title="Sports Work | IslandTwig Studios, Nick Holmquist"
 	description="Sports identity design by Nick Holmquist. Logos, uniform designs, and merch designs for teams with a story, built from research, not templates."
 	path="/sports"
 >
@@ -78,89 +101,19 @@ import Button from '../components/Button.astro';
 			<p class="gallery-desc">Competition entries, concept explorations, and spec work across hockey, basketball, baseball, and football. Winners and top finishes noted.</p>
 
 			<div class="gallery-grid">
-
-				<a href="#" class="gallery-tile">
-					<img src="/images/gallery/roadrunners.jpg" alt="Utah Roadrunners concept" />
-					<div class="gallery-tile-overlay">
-						<div>
-							<div class="gallery-tile-name">Utah Roadrunners</div>
-							<div class="gallery-tile-cat">Sports Identity · Hockey</div>
+				{galleryTiles.map((t) => (
+					<button type="button" class="gallery-tile" aria-haspopup="dialog" aria-label={`View ${t.name} larger`} data-full={t.full} data-full-alt={t.fullAlt}>
+						{t.badge && <span class="gallery-tile-badge">{t.badge}</span>}
+						<img src={t.img} alt={t.alt} loading="lazy" />
+						<div class="gallery-tile-overlay">
+							<div>
+								<div class="gallery-tile-name">{t.name}</div>
+								<div class="gallery-tile-cat">{t.cat}</div>
+								{t.note && <div class="gallery-tile-note">{t.note}</div>}
+							</div>
 						</div>
-					</div>
-				</a>
-
-				<a href="#" class="gallery-tile">
-					<img src="/images/gallery/florida-alliance.jpg" alt="Florida Alliance jerseys" />
-					<div class="gallery-tile-overlay">
-						<div>
-							<div class="gallery-tile-name">Florida Alliance</div>
-							<div class="gallery-tile-cat">Jersey Design · Hockey</div>
-						</div>
-					</div>
-				</a>
-
-				<a href="#" class="gallery-tile">
-					<span class="gallery-tile-badge">Winner</span>
-					<img src="/images/gallery/magic-city-edition.jpg" alt="Orlando Magic City Edition concept" />
-					<div class="gallery-tile-overlay">
-						<div>
-							<div class="gallery-tile-name">Orlando Magic City Edition</div>
-							<div class="gallery-tile-cat">Sports Identity · Basketball</div>
-						</div>
-					</div>
-				</a>
-
-				<a href="#" class="gallery-tile">
-					<span class="gallery-tile-badge">Top 8</span>
-					<img src="/images/gallery/rainbow-warriors.jpg" alt="Hawaii Rainbow Warriors concept" />
-					<div class="gallery-tile-overlay">
-						<div>
-							<div class="gallery-tile-name">Hawaii Rainbow Warriors</div>
-							<div class="gallery-tile-cat">Sports Identity · Basketball</div>
-						</div>
-					</div>
-				</a>
-
-				<a href="#" class="gallery-tile">
-					<img src="/images/gallery/tsu-armadillos.jpg" alt="TSU Armadillos concept" />
-					<div class="gallery-tile-overlay">
-						<div>
-							<div class="gallery-tile-name">TSU Armadillos</div>
-							<div class="gallery-tile-cat">Sports Identity · Collegiate</div>
-						</div>
-					</div>
-				</a>
-
-				<a href="#" class="gallery-tile" data-full="/images/gallery/BoltsUpdated_2.jpg" data-full-alt="Utah Bolts jersey concepts">
-					<img src="/images/gallery/BoltsUpdated_1.jpg" alt="Utah Bolts MLB concept updated" />
-					<div class="gallery-tile-overlay">
-						<div>
-							<div class="gallery-tile-name">Utah Bolts</div>
-							<div class="gallery-tile-cat">Sports Identity · Baseball</div>
-						</div>
-					</div>
-				</a>
-
-				<a href="#" class="gallery-tile">
-					<img src="/images/gallery/jazz-city-edition.jpg" alt="Utah Jazz City Edition concept" />
-					<div class="gallery-tile-overlay">
-						<div>
-							<div class="gallery-tile-name">Utah Jazz City Edition</div>
-							<div class="gallery-tile-cat">Sports Identity · Basketball</div>
-						</div>
-					</div>
-				</a>
-
-				<a href="#" class="gallery-tile">
-					<img src="/images/gallery/ogden-raptors.png" alt="Ogden Raptors logo redesign, before and after" />
-					<div class="gallery-tile-overlay">
-						<div>
-							<div class="gallery-tile-name">Ogden Raptors</div>
-							<div class="gallery-tile-cat">Sports Identity · Logo Redesign</div>
-						</div>
-					</div>
-				</a>
-
+					</button>
+				))}
 			</div>
 		</section>
 	</div>
@@ -208,66 +161,7 @@ import Button from '../components/Button.astro';
 		<Button href="/next-chapter-session">Start Your Next Chapter</Button>
 	</Band>
 
-	<!-- LIGHTBOX -->
-	<div id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
-		<div id="lightbox-backdrop"></div>
-		<div id="lightbox-frame">
-			<img id="lightbox-img" src="" alt="" />
-			<div id="lightbox-caption">
-				<div id="lightbox-caption-name"></div>
-				<div id="lightbox-caption-cat"></div>
-			</div>
-		</div>
-		<button id="lightbox-close" aria-label="Close">&times;</button>
-	</div>
-
-	<script>
-		(function () {
-			const lb = document.getElementById('lightbox');
-			const lbImg = document.getElementById('lightbox-img') as HTMLImageElement;
-			const lbName = document.getElementById('lightbox-caption-name');
-			const lbCat = document.getElementById('lightbox-caption-cat');
-			const lbClose = document.getElementById('lightbox-close');
-			const lbBackdrop = document.getElementById('lightbox-backdrop');
-			if (!lb || !lbImg || !lbName || !lbCat || !lbClose || !lbBackdrop) return;
-
-			function openLB(src: string, alt: string, name: string, cat: string) {
-				lbImg!.src = src;
-				lbImg!.alt = alt;
-				lbName!.textContent = name;
-				lbCat!.textContent = cat;
-				lb!.classList.add('open');
-				lb!.setAttribute('aria-hidden', 'false');
-				document.body.style.overflow = 'hidden';
-			}
-
-			function closeLB() {
-				lb!.classList.remove('open');
-				lb!.setAttribute('aria-hidden', 'true');
-				document.body.style.overflow = '';
-				setTimeout(function () { lbImg!.src = ''; }, 200);
-			}
-
-			document.querySelectorAll('.gallery-tile').forEach(function (tile) {
-				tile.addEventListener('click', function (e) {
-					e.preventDefault();
-					const img = tile.querySelector('img') as HTMLImageElement;
-					const nameEl = tile.querySelector('.gallery-tile-name');
-					const catEl = tile.querySelector('.gallery-tile-cat');
-					const el = tile as HTMLElement;
-					const fullSrc = el.dataset.full || img.src;
-					const fullAlt = el.dataset.fullAlt || img.alt;
-					openLB(fullSrc, fullAlt, nameEl ? nameEl.textContent ?? '' : '', catEl ? catEl.textContent ?? '' : '');
-				});
-			});
-
-			lbClose.addEventListener('click', closeLB);
-			lbBackdrop.addEventListener('click', closeLB);
-			document.addEventListener('keydown', function (e) {
-				if (e.key === 'Escape') closeLB();
-			});
-		})();
-	</script>
+	<GalleryLightbox />
 </Layout>
 
 <style>
@@ -564,10 +458,16 @@ import Button from '../components/Button.astro';
 		border-radius: var(--radius-sm);
 		background: var(--surface);
 		aspect-ratio: 4 / 5;
-		cursor: pointer;
-		text-decoration: none;
+		/* Tiles are <button>s that open the lightbox, not links:
+		   reset the native button look, and use a zoom cursor so the
+		   affordance reads as "view larger" rather than "go to page". */
+		cursor: zoom-in;
 		color: inherit;
 		display: block;
+		width: 100%;
+		padding: 0;
+		font: inherit;
+		text-align: left;
 	}
 
 	.gallery-tile img {
@@ -589,7 +489,9 @@ import Button from '../components/Button.astro';
 		transition: opacity 0.3s ease;
 	}
 
-	.gallery-tile:hover .gallery-tile-overlay { opacity: 1; }
+	.gallery-tile:hover .gallery-tile-overlay,
+	.gallery-tile:focus-visible .gallery-tile-overlay { opacity: 1; }
+	.gallery-tile:focus-visible { outline: 3px solid var(--purple, var(--accent)); outline-offset: 3px; }
 
 	.gallery-tile-name {
 		font-size: var(--fs-small);
@@ -603,6 +505,13 @@ import Button from '../components/Button.astro';
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--accent-bright);
+		margin-top: 3px;
+	}
+
+	.gallery-tile-note {
+		font-size: var(--fs-micro);
+		font-weight: 500;
+		color: var(--text);
 		margin-top: 3px;
 	}
 
@@ -690,57 +599,4 @@ import Button from '../components/Button.astro';
 		.gallery-grid { grid-template-columns: 1fr; }
 		.teams-get-grid { grid-template-columns: 1fr; }
 	}
-
-	/* ═══ LIGHTBOX ═══ */
-	#lightbox {
-		position: fixed; inset: 0; z-index: 900;
-		display: flex; align-items: center; justify-content: center;
-		opacity: 0; pointer-events: none;
-		transition: opacity 0.2s ease;
-	}
-	#lightbox.open { opacity: 1; pointer-events: all; }
-	#lightbox-backdrop {
-		position: absolute; inset: 0;
-		background: rgba(17, 17, 16, 0.9);
-		backdrop-filter: blur(6px);
-	}
-	#lightbox-frame {
-		position: relative; z-index: 1;
-		max-width: min(92vw, 1100px);
-		border-radius: var(--radius);
-		overflow: hidden;
-		box-shadow: 0 32px 80px rgba(0,0,0,0.7);
-		display: flex; flex-direction: column;
-		transform: scale(0.97);
-		transition: transform 0.2s ease;
-	}
-	#lightbox.open #lightbox-frame { transform: scale(1); }
-	#lightbox-img {
-		display: block; width: 100%;
-		max-height: 78vh; object-fit: contain;
-		background: var(--surface-raised);
-	}
-	#lightbox-caption {
-		padding: 14px 20px;
-		background: var(--surface);
-		border-top: 1px solid var(--border);
-	}
-	#lightbox-caption-name {
-		font-size: var(--fs-small); font-weight: 600;
-		color: var(--text-strong); margin-bottom: 3px;
-	}
-	#lightbox-caption-cat {
-		font-size: var(--fs-micro); font-weight: 600;
-		letter-spacing: 0.1em; text-transform: uppercase;
-		color: var(--accent-bright);
-	}
-	#lightbox-close {
-		position: fixed; top: 16px; right: 20px; z-index: 2;
-		width: 38px; height: 38px; border-radius: 10px;
-		background: var(--surface); border: 1px solid var(--border);
-		color: var(--text-dim); font-size: var(--fs-h3); line-height: 1;
-		cursor: pointer; display: flex; align-items: center; justify-content: center;
-		transition: all 0.2s ease;
-	}
-	#lightbox-close:hover { color: var(--text); background: rgba(232,224,213,0.08); }
 </style>

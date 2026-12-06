@@ -1,0 +1,43 @@
+---
+// The five intake-form fields, shared by /next-chapter-session and
+// /services so the two forms can't drift apart. Each page keeps its own
+// <form> wrapper, submit button and script. Styling (.field, .radio-group,
+// .form-section-title, .form-divider) lives in global.css.
+const needs = ['Logo', 'Full brand identity', 'Merch, signage or social graphics', 'Not sure yet'];
+---
+
+<div class="form-section">
+	<h3 class="form-section-title">About You</h3>
+
+	<div class="field">
+		<label for="name">Name</label>
+		<input type="text" id="name" name="name" autocomplete="name" required />
+	</div>
+	<div class="field">
+		<label for="email">Email</label>
+		<input type="email" id="email" name="email" autocomplete="email" required />
+	</div>
+	<div class="field">
+		<label for="organization">Business, team or organization name, plus a website or social link <span class="optional">(optional)</span></label>
+		<input type="text" id="organization" name="organization" autocomplete="organization" />
+	</div>
+</div>
+
+<hr class="form-divider" />
+
+<div class="form-section">
+	<h3 class="form-section-title">Your Project</h3>
+
+	<fieldset class="field">
+		<legend>What do you need?</legend>
+		<div class="radio-group">
+			{needs.map((n, i) => (
+				<label class="radio-option"><input type="radio" name="need" value={n} required={i === 0} /> {n}</label>
+			))}
+		</div>
+	</fieldset>
+	<div class="field">
+		<label for="details">Tell me about your business and when you&rsquo;d like this done.</label>
+		<textarea id="details" name="details" required></textarea>
+	</div>
+</div>

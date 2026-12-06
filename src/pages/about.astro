@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
 ---
 
 <Layout
-	title="About — IslandTwig Studios"
+	title="About | IslandTwig Studios, Nick Holmquist"
 	description="The designer behind IslandTwig Studios on story, personality, and building brands people are proud to represent."
 	path="/about"
 >
@@ -17,10 +18,10 @@ import Layout from '../layouts/Layout.astro';
 			<div class="col-left">
 				<p class="eyebrow al1">About</p>
 
-				<h1 class="hello al2">Hi, I&rsquo;m Nick.</h1>
+				<h1 class="hello al2">Hi, I&rsquo;m Nick Holmquist.</h1>
 
 				<div class="intro al2">
-					<p>I&rsquo;m the designer behind IslandTwig Studios. When your brand no longer matches where you&rsquo;re going, it&rsquo;s time for a glow-up, and that&rsquo;s exactly what I help with. I create brands that look like you, feel like you, and give people a reason to take notice. Every project runs on research, gets shaped by story, and is designed to work everywhere your brand shows up.</p>
+					<p>I&rsquo;m the designer behind IslandTwig Studios, based in Salem, Utah. When your brand no longer matches where you&rsquo;re going, it&rsquo;s time for a glow-up, and that&rsquo;s exactly what I help with. I create brands that look like you, feel like you, and give people a reason to take notice. Every project runs on research, gets shaped by story, and is designed to work everywhere your brand shows up.</p>
 				</div>
 			</div>
 
@@ -60,7 +61,8 @@ import Layout from '../layouts/Layout.astro';
 						<p>Open for logo design, brand identity, and rebrands. Whether you&rsquo;re just getting started or ready for something new, I&rsquo;d love to hear what you&rsquo;re building.</p>
 						<a href="/next-chapter-session" class="btn btn-primary contact-pill">Start Your Next Chapter</a>
 						<p class="contact-or">Or email me directly at</p>
-						<a href="mailto:hello@islandtwigstudios.com" class="contact-email">hello@islandtwigstudios.com</a>
+						<a href={`mailto:${site.email}`} class="contact-email">{site.email}</a>
+						<p class="contact-or">Or find me on <a href={site.linkedin} class="contact-linkedin">LinkedIn</a>.</p>
 					</div>
 				</div>
 			</div>
@@ -96,7 +98,7 @@ import Layout from '../layouts/Layout.astro';
 	<div class="content">
 		<div class="background-block">
 			<p class="eyebrow">Background</p>
-			<p>Outside IslandTwig, I work in technical success at a software company. That work taught me to think in systems, solve messy problems, and sweat the details. The same instincts show up in every identity I design.</p>
+			<p>Before design, I spent years in software support and customer success, including at Adobe. That&rsquo;s why my projects come with clear timelines, fast replies, and no surprises.</p>
 		</div>
 	</div>
 	</section>
@@ -362,6 +364,11 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	.contact-email:hover { color: var(--text-strong); }
+
+	/* LinkedIn line under the email: same link color as the email above it. */
+	.contact-email + .contact-or { margin-top: 14px !important; }
+	.contact-linkedin { color: var(--accent-bright); font-weight: 600; }
+	.contact-linkedin:hover { color: var(--text-strong); }
 
 	/* ═══ ANIMATIONS ═══
 	   fadeUp keyframe itself is shared, defined once in Layout.astro. */

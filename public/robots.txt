@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://islandtwigstudios.com/sitemap-index.xml

@@ -3,15 +3,52 @@ import Layout from '../layouts/Layout.astro';
 import Band from '../components/Band.astro';
 import Button from '../components/Button.astro';
 import Eyebrow from '../components/Eyebrow.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { site } from '../data/site';
+import { testimonials, isReady } from '../data/testimonials';
+
+// Hero image: change it here, in one place.
+// TODO: Swap to Lighthouse Consulting Services brand board once the client approves showing it.
+const heroImage = {
+	src: '/images/gallery/bouncebento.png',
+	alt: 'Bounce Messenger brand board: logo mark, color palette, app icon, pattern, and merch applications across a hat and hoodie',
+	caption: 'Bounce Messenger · Brand Identity',
+	href: '/design#bounce-messenger',
+};
+
+const proofItems = [
+	{ href: '/design/utah-flag', title: 'Recognized by the Utah Legislature', text: 'One of 70 designs, out of 5,703, that inspired the new state flag.' },
+	{ href: '/design/utah-hockey', title: 'Called it a year early', text: "Posted a \"Mammoth\" identity for Utah's NHL team a year before the team chose the name." },
+	{ href: '/design/hey-bright', title: 'Ongoing client since 2022', text: 'Packaging and print for three product lines at Hey Bright.' },
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: site.name,
+	url: site.url,
+	email: site.email,
+	telephone: site.phoneSchema,
+	image: `${site.url}/images/og-card.jpg`,
+	founder: { '@type': 'Person', name: site.founder },
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: site.locality,
+		addressRegion: site.region,
+		addressCountry: site.country,
+	},
+	// Google Business Profile joins this list once its URL is filled in (src/data/site.ts).
+	sameAs: [site.instagram, site.twitter, site.linkedin, site.googleBusinessProfile].filter(Boolean),
+};
 ---
 
 <Layout
-	title="IslandTwig Studios"
-	description="Custom logo design, branding, and rebranding for businesses and teams. When your brand no longer matches where you're going, it's time for a glow-up."
+	title="IslandTwig Studios | Nick Holmquist, Logo & Brand Designer in Utah"
+	description="Logos and full brand identities for local businesses, teams and organizations. IslandTwig Studios is run by designer Nick Holmquist in Salem, Utah."
 	path="/"
 >
 	<Fragment slot="head">
-		<meta name="apple-itunes-app" content="app-id=6753832202" />
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	</Fragment>
 
 	<!-- HERO -->
@@ -19,9 +56,8 @@ import Eyebrow from '../components/Eyebrow.astro';
 		<div class="hero-grid">
 			<div class="hero">
 				<Eyebrow class="a1">Welcome Home</Eyebrow>
-				<h1 class="a2">Branding for your <span class="accent-word">next chapter.</span></h1>
-				<p class="hero-subhead a3">Whether you're starting something new or your current brand has run its course, I'll help you build an identity you're proud to put everywhere.</p>
-				<p class="hero-tagline a3">Logos and brands for businesses and teams. Specializing in sports.</p>
+				<h1 class="a2">Logos and full identities for <span class="accent-word">teams and local businesses.</span></h1>
+				<p class="hero-subhead a3">For small businesses, clubs and organizations that have outgrown their logo. Based in Salem, Utah.</p>
 				<div class="hero-actions a4">
 					<Button href="/next-chapter-session">Start Your Next Chapter</Button>
 					<div class="hero-actions-secondary">
@@ -31,12 +67,26 @@ import Eyebrow from '../components/Eyebrow.astro';
 				</div>
 			</div>
 			<div class="hero-image-block a3">
-				<a href="/design#bounce-messenger" class="hero-image">
-					<img src="/images/gallery/bouncebento.png" alt="Bounce Messenger brand board: logo mark, color palette, app icon, pattern, and merch applications across a hat and hoodie" />
+				<a href={heroImage.href} class="hero-image">
+					<img src={heroImage.src} alt={heroImage.alt} />
 				</a>
-				<p class="hero-image-caption">Bounce Messenger &middot; Brand Identity</p>
+				<p class="hero-image-caption">{heroImage.caption}</p>
 			</div>
 		</div>
+	</Band>
+
+	<!-- PROOF STRIP -->
+	<Band variant="soft" class="proof-band">
+		<ul class="proof-strip">
+			{proofItems.map((item) => (
+				<li>
+					<a href={item.href} class="proof-item">
+						<strong class="proof-title">{item.title}</strong>
+						<span class="proof-text">{item.text}</span>
+					</a>
+				</li>
+			))}
+		</ul>
 	</Band>
 
 	<!-- PROBLEM -->
@@ -189,6 +239,13 @@ import Eyebrow from '../components/Eyebrow.astro';
 		</div>
 	</Band>
 
+	<!-- TESTIMONIAL (renders only once src/data/testimonials.ts has a real quote) -->
+	{isReady(testimonials.home) && (
+		<Band variant="soft" class="testimonial-band">
+			<Testimonial {...testimonials.home} />
+		</Band>
+	)}
+
 	<!-- CLOSING CTA -->
 	<Band variant="soft" class="closing-cta">
 		<svg slot="decoration" class="stripe-mark" style="bottom: 20px; left: 20px; width: 220px; height: 220px; opacity: 0.45;" viewBox="0 0 200 200">
@@ -291,6 +348,8 @@ import Eyebrow from '../components/Eyebrow.astro';
 	   needs :global() to match. */
 
 	:global(.hero-section) { padding: 48px 0 72px; }
+	:global(.proof-band) { padding: 40px 0; }
+	:global(.testimonial-band) { padding: 72px 0; }
 	:global(.problem-band) { padding: 72px 0; text-align: center; }
 	:global(.services-teaser-band) { padding: 80px 0; }
 	:global(.philosophy-band) { padding: 80px 0; }
@@ -328,14 +387,6 @@ import Eyebrow from '../components/Eyebrow.astro';
 		margin-bottom: 14px;
 	}
 
-	.hero-tagline {
-		font-size: var(--fs-small);
-		font-weight: 500;
-		color: var(--accent-bright);
-		line-height: 1.5;
-		max-width: 480px;
-		margin-bottom: 28px;
-	}
 
 	/* inline-flex (not flex) so the container's width shrinks to its
    widest child — the secondary button row — rather than stretching
@@ -371,6 +422,20 @@ import Eyebrow from '../components/Eyebrow.astro';
 		margin-top: 10px;
 		text-align: center;
 	}
+
+	/* ═══ PROOF STRIP ═══
+	   Three short credentials under the hero. Card look (outline,
+	   shadow) comes from the shared card list in global.css. */
+	.proof-strip {
+		list-style: none; margin: 0; padding: 0;
+		display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+	}
+	.proof-item {
+		display: flex; flex-direction: column; gap: 6px; height: 100%;
+		padding: 18px 20px; text-decoration: none;
+	}
+	.proof-title { font-size: var(--fs-body); font-weight: 800; line-height: 1.3; }
+	.proof-text { font-size: var(--fs-small); line-height: 1.5; color: var(--band-text-dim); }
 
 	/* ═══ PROBLEM (light rest-stop band) ═══ */
 
@@ -729,6 +794,7 @@ import Eyebrow from '../components/Eyebrow.astro';
 		.philosophy-split { grid-template-columns: 1fr; }
 		.philosophy { max-width: none; }
 		.philosophy-image { max-width: 480px; margin: 8px auto 0; }
+		.proof-strip { grid-template-columns: 1fr; gap: 14px; }
 	}
 
 	@media (max-width: 768px) {

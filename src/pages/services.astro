@@ -1,10 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import OfferCard from '../components/OfferCard.astro';
+import IntakeFields from '../components/IntakeFields.astro';
+import { site } from '../data/site';
+import Testimonial from '../components/Testimonial.astro';
+import { testimonials, isReady } from '../data/testimonials';
 ---
 
 <Layout
-	title="Services — IslandTwig Studios"
+	title="Services | IslandTwig Studios, Nick Holmquist"
 	description="Custom Logo Design, Branding & Rebranding for Businesses and Teams."
 	path="/services"
 >
@@ -70,6 +74,15 @@ import OfferCard from '../components/OfferCard.astro';
 	</div>
 	</section>
 
+	<!-- TESTIMONIAL (renders only once src/data/testimonials.ts has a real quote) -->
+	{isReady(testimonials.services) && (
+		<section class="services-band-soft">
+		<div class="content">
+			<Testimonial {...testimonials.services} />
+		</div>
+		</section>
+	)}
+
 	<section class="services-band-dark">
 	<div class="content">
 
@@ -113,55 +126,7 @@ import OfferCard from '../components/OfferCard.astro';
 
 			<form class="intake-card" id="intake-form" action="https://formspree.io/f/mgojdjre" method="POST">
 
-				<div class="form-section">
-					<h3 class="form-section-title">About Your Brand</h3>
-
-					<div class="field">
-						<label for="name">Your Name</label>
-						<input type="text" id="name" name="name" required />
-					</div>
-					<div class="field">
-						<label for="team">Business / Brand Name</label>
-						<input type="text" id="team" name="team" required />
-					</div>
-					<div class="field">
-						<label for="email">Email Address</label>
-						<input type="email" id="email" name="email" required />
-					</div>
-					<div class="field">
-						<label for="website">Website or Social Links <span class="optional">(optional)</span></label>
-						<input type="text" id="website" name="website" />
-					</div>
-					<div class="field">
-						<label>What type of brand are you?</label>
-						<div class="radio-group">
-							<label class="radio-option"><input type="radio" name="org_type" value="Business" required /> Business</label>
-							<label class="radio-option"><input type="radio" name="org_type" value="Team or Organization" /> Team or Organization</label>
-							<label class="radio-option"><input type="radio" name="org_type" value="Nonprofit" /> Nonprofit</label>
-							<label class="radio-option"><input type="radio" name="org_type" value="Personal Brand" /> Personal Brand</label>
-							<label class="radio-option"><input type="radio" name="org_type" value="Other" /> Other</label>
-						</div>
-					</div>
-				</div>
-
-				<hr class="form-divider" />
-
-				<div class="form-section">
-					<h3 class="form-section-title">Your Brand's Identity</h3>
-
-					<div class="field">
-						<label>What best describes where you are today?</label>
-						<div class="radio-group stacked">
-							<label class="radio-option"><input type="radio" name="stage" value="Creating a new identity from the ground up" required /> We are creating a new identity from the ground up</label>
-							<label class="radio-option"><input type="radio" name="stage" value="Refreshing an existing identity" /> We have an existing identity that needs a refresh</label>
-							<label class="radio-option"><input type="radio" name="stage" value="Expanding our current brand presence" /> We want to expand and improve our current brand presence</label>
-						</div>
-					</div>
-					<div class="field">
-						<label for="why_now">What's prompting you to look at this now?</label>
-						<textarea id="why_now" name="why_now"></textarea>
-					</div>
-				</div>
+				<IntakeFields />
 
 				<!-- Honeypot: hidden from humans, catches bots -->
 				<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -171,7 +136,10 @@ import OfferCard from '../components/OfferCard.astro';
 						Let's Get Started
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
 					</button>
-					<p class="submit-note">Or just email <a href="mailto:hello@islandtwigstudios.com">hello@islandtwigstudios.com</a> directly.</p>
+				</div>
+				<div class="form-reply">
+					<p>I&rsquo;ll reply within 24 hours with a couple of times for a free 30-minute call.</p>
+					<p>Prefer to text? <a href={`sms:${site.phoneE164}`}>{site.phoneDisplay}</a></p>
 				</div>
 
 				<div id="form-status" class="form-status" role="status" aria-live="polite"></div>
@@ -205,7 +173,7 @@ import OfferCard from '../components/OfferCard.astro';
 						if (response.ok) {
 							form.reset();
 							status.className = 'form-status success show';
-							status.textContent = "Thanks, your message is on its way. I'll get back to you within a day.";
+							status.textContent = "Thanks! I'll be in touch within 24 hours.";
 							btn.innerHTML = originalBtnHTML;
 							btn.disabled = false;
 							btn.style.opacity = '1';

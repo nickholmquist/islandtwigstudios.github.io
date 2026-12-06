@@ -1,0 +1,137 @@
+---
+// Shared image lightbox for the gallery grids on /design and /sports.
+// Any <button class="gallery-tile"> on the page opens it. A tile can
+// show a different, larger image via data-full / data-full-alt.
+// Closes on Esc, the close button, or a tap outside the image, and
+// returns focus to the tile that opened it.
+---
+
+<div id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption-name">
+	<div id="lightbox-backdrop"></div>
+	<div id="lightbox-frame">
+		<img id="lightbox-img" src="" alt="" />
+		<div id="lightbox-caption">
+			<div id="lightbox-caption-name"></div>
+			<div id="lightbox-caption-cat"></div>
+			<div id="lightbox-caption-note"></div>
+		</div>
+	</div>
+	<button type="button" id="lightbox-close" aria-label="Close">&times;</button>
+</div>
+
+<script>
+	(function () {
+		const lb = document.getElementById('lightbox');
+		const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+		const lbName = document.getElementById('lightbox-caption-name');
+		const lbCat = document.getElementById('lightbox-caption-cat');
+		const lbNote = document.getElementById('lightbox-caption-note');
+		const lbClose = document.getElementById('lightbox-close');
+		const lbBackdrop = document.getElementById('lightbox-backdrop');
+		if (!lb || !lbImg || !lbName || !lbCat || !lbNote || !lbClose || !lbBackdrop) return;
+
+		let opener: HTMLElement | null = null;
+
+		function text(el: Element | null) { return el ? (el.textContent ?? '').trim() : ''; }
+
+		function openLB(tile: HTMLElement) {
+			const img = tile.querySelector('img') as HTMLImageElement;
+			lbImg!.src = tile.dataset.full || img.src;
+			lbImg!.alt = tile.dataset.fullAlt || img.alt;
+			lbName!.textContent = text(tile.querySelector('.gallery-tile-name'));
+			lbCat!.textContent = text(tile.querySelector('.gallery-tile-cat'));
+			lbNote!.textContent = text(tile.querySelector('.gallery-tile-note'));
+			opener = tile;
+			lb!.classList.add('open');
+			lb!.setAttribute('aria-hidden', 'false');
+			document.body.style.overflow = 'hidden';
+			lbClose!.focus();
+		}
+
+		function closeLB() {
+			if (!lb!.classList.contains('open')) return;
+			lb!.classList.remove('open');
+			lb!.setAttribute('aria-hidden', 'true');
+			document.body.style.overflow = '';
+			setTimeout(function () { lbImg!.src = ''; }, 200);
+			if (opener) opener.focus();
+			opener = null;
+		}
+
+		document.querySelectorAll<HTMLElement>('.gallery-tile').forEach(function (tile) {
+			tile.addEventListener('click', function () { openLB(tile); });
+		});
+
+		lbClose.addEventListener('click', closeLB);
+		lbBackdrop.addEventListener('click', closeLB);
+		document.addEventListener('keydown', function (e) {
+			if (!lb!.classList.contains('open')) return;
+			if (e.key === 'Escape') closeLB();
+			// The close button is the only focusable control inside, so keep focus on it.
+			if (e.key === 'Tab') { e.preventDefault(); lbClose!.focus(); }
+		});
+	})();
+</script>
+
+<style>
+	/* ═══ LIGHTBOX ═══ */
+	#lightbox {
+		position: fixed; inset: 0; z-index: 900;
+		display: flex; align-items: center; justify-content: center;
+		opacity: 0; pointer-events: none;
+		transition: opacity 0.2s ease;
+	}
+	#lightbox.open { opacity: 1; pointer-events: all; }
+	#lightbox-backdrop {
+		position: absolute; inset: 0;
+		background: rgba(17, 17, 16, 0.9);
+		backdrop-filter: blur(6px);
+	}
+	#lightbox-frame {
+		position: relative; z-index: 1;
+		max-width: min(92vw, 1100px);
+		border-radius: var(--radius);
+		overflow: hidden;
+		box-shadow: 0 32px 80px rgba(0,0,0,0.7);
+		display: flex; flex-direction: column;
+		transform: scale(0.97);
+		transition: transform 0.2s ease;
+	}
+	#lightbox.open #lightbox-frame { transform: scale(1); }
+	#lightbox-img {
+		display: block; width: 100%;
+		max-height: 78vh; object-fit: contain;
+		background: var(--surface-raised);
+	}
+	#lightbox-caption {
+		padding: 14px 20px;
+		background: var(--surface);
+		border-top: 1px solid var(--border);
+	}
+	#lightbox-caption-name {
+		font-size: var(--fs-small); font-weight: 600;
+		color: var(--text-strong); margin-bottom: 3px;
+	}
+	/* Uses --accent-bright, not --accent — the lightbox overlay is
+	   always dark regardless of the page's scroll position, and the
+	   base purple is too dark to read there. */
+	#lightbox-caption-cat {
+		font-size: var(--fs-micro); font-weight: 600;
+		letter-spacing: 0.1em; text-transform: uppercase;
+		color: var(--accent-bright);
+	}
+	#lightbox-caption-note {
+		font-size: var(--fs-caption); font-weight: 500;
+		color: var(--text-dim); margin-top: 4px;
+	}
+	#lightbox-caption-note:empty { display: none; }
+	#lightbox-close {
+		position: fixed; top: 16px; right: 20px; z-index: 2;
+		width: 38px; height: 38px; border-radius: 10px;
+		background: var(--surface); border: 1px solid var(--border);
+		color: var(--text-dim); font-size: var(--fs-h3); line-height: 1;
+		cursor: pointer; display: flex; align-items: center; justify-content: center;
+		transition: all 0.2s ease;
+	}
+	#lightbox-close:hover { color: var(--text); background: rgba(232,224,213,0.08); }
+</style>

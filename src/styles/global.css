@@ -479,7 +479,8 @@ nav {
 .form-divider { border: none; height: 1px; background: var(--border-on-light); margin: 32px 0; }
 
 .field { margin-bottom: 18px; }
-.field label { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--band-text-strong); margin-bottom: 7px; }
+fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.field label, .field legend { display: block; padding: 0; font-size: var(--fs-small); font-weight: 600; color: var(--band-text-strong); margin-bottom: 7px; }
 .field label .optional { font-weight: 400; color: var(--band-text-dim); }
 .field-hint { font-size: var(--fs-caption); color: var(--band-text-dim); font-style: italic; margin: -3px 0 10px; }
 .field input, .field textarea {
@@ -498,6 +499,12 @@ nav {
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .intake-card .btn { margin-top: 8px; }
+
+/* Reply-time and text-me lines directly under each intake form's submit button */
+.form-reply { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+.form-reply p { font-size: var(--fs-caption); line-height: 1.5; color: var(--band-text-dim); margin: 0; }
+.form-reply a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.form-reply a:hover { text-decoration: underline; }
 
 .form-status { margin-top: 16px; font-size: var(--fs-small); font-weight: 500; line-height: 1.55; display: none; }
 .form-status.show { display: block; }
@@ -575,12 +582,13 @@ nav {
 #site :is(.services-teaser-card, .process-card, .offer-card, .featured-card, .teams-get-card,
     .explore-card, .phase-card, .fit-col, .testimonial-placeholder, .custom-tier, .process-step,
     .contact-card, .policy-card, .highlight-box, .study-summary-card, .study-cta-card,
-    .recognition-card, .highlight-card, .mammoth-card, .tsk-next, .intake-card, .bottom-cta, .principle-list li) {
+    .recognition-card, .highlight-card, .mammoth-card, .tsk-next, .intake-card, .bottom-cta, .principle-list li,
+    .proof-item, .testimonial-card) {
     background: #fff; color: var(--k); border: var(--bw) solid var(--k); border-radius: 0; box-shadow: var(--sh);
 }
-#site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card) { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+#site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card, .proof-item) { transition: transform 0.15s ease, box-shadow 0.15s ease; }
 @media (hover: hover) {
-    #site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card):hover { transform: translate(-3px, -3px); box-shadow: var(--sh-lg); }
+    #site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card, .proof-item):hover { transform: translate(-3px, -3px); box-shadow: var(--sh-lg); }
 }
 
 /* Images and image tiles: outlined, hard shadow, square corners */
