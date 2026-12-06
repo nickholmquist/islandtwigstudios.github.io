@@ -5,7 +5,7 @@ import Button from '../components/Button.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Testimonial from '../components/Testimonial.astro';
 import { site } from '../data/site';
-import { testimonials, isReady } from '../data/testimonials';
+import { testimonialFor } from '../data/testimonials';
 
 // Hero image: change it here, in one place.
 // TODO: Swap to Lighthouse Consulting Services brand board once the client approves showing it.
@@ -31,6 +31,11 @@ const jsonLd = {
 	telephone: site.phoneSchema,
 	image: `${site.url}/images/og-card.jpg`,
 	founder: { '@type': 'Person', name: site.founder },
+	// Utah first, but the work is digital, so clients can be anywhere.
+	areaServed: [
+		{ '@type': 'State', name: 'Utah' },
+		{ '@type': 'Country', name: 'United States' },
+	],
 	address: {
 		'@type': 'PostalAddress',
 		addressLocality: site.locality,
@@ -239,9 +244,9 @@ const jsonLd = {
 	</Band>
 
 	<!-- TESTIMONIAL (renders only once src/data/testimonials.ts has a real quote) -->
-	{isReady(testimonials.home) && (
+	{testimonialFor.home && (
 		<Band variant="soft" class="testimonial-band">
-			<Testimonial {...testimonials.home} />
+			<Testimonial {...testimonialFor.home} />
 		</Band>
 	)}
 
@@ -251,7 +256,7 @@ const jsonLd = {
 			<div class="nick-text">
 				<Eyebrow>Who you'll work with</Eyebrow>
 				<h2>I&rsquo;m Nick.</h2>
-				<p>IslandTwig Studios is just me, a designer in Salem, Utah. You work directly with me from the first call to the final files. No account managers, no handoffs.</p>
+				<p>IslandTwig Studios is just me, a designer in Salem, Utah, working with clients across Utah and anywhere else online. You work directly with me from the first call to the final files. No account managers, no handoffs.</p>
 				<p>Before design, I spent years in software support and customer success, so you can count on clear timelines, fast replies, and no surprises.</p>
 				<Button href="/about" variant="secondary">More about me</Button>
 			</div>
@@ -274,73 +279,6 @@ const jsonLd = {
 		<p>You don't need to have everything figured out. You just need to know you're ready for something better. Tell me where you're at, and we'll figure out the rest together.</p>
 		<Button href="/contact">Let's Work Together</Button>
 	</Band>
-
-	<!-- LIGHTBOX -->
-	<div id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
-		<div id="lightbox-backdrop"></div>
-		<div id="lightbox-frame">
-			<img id="lightbox-img" src="" alt="" />
-			<div id="lightbox-caption">
-				<div id="lightbox-caption-text">
-					<div id="lightbox-caption-name"></div>
-					<div id="lightbox-caption-cat"></div>
-				</div>
-				<a href="/design" id="lightbox-more">
-					See all the work
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-				</a>
-			</div>
-		</div>
-		<button id="lightbox-close" aria-label="Close">&times;</button>
-	</div>
-
-	<script>
-		(function () {
-			const lb = document.getElementById('lightbox');
-			const lbImg = document.getElementById('lightbox-img') as HTMLImageElement;
-			const lbName = document.getElementById('lightbox-caption-name');
-			const lbCat = document.getElementById('lightbox-caption-cat');
-			const lbClose = document.getElementById('lightbox-close');
-			const lbBackdrop = document.getElementById('lightbox-backdrop');
-			if (!lb || !lbImg || !lbName || !lbCat || !lbClose || !lbBackdrop) return;
-
-			// Lift the lightbox out of .page so it layers above the fixed nav.
-			document.body.appendChild(lb);
-
-			function openLB(src: string, alt: string, name: string, cat: string) {
-				lbImg!.src = src;
-				lbImg!.alt = alt;
-				lbName!.textContent = name;
-				lbCat!.textContent = cat;
-				lb!.classList.add('open');
-				lb!.setAttribute('aria-hidden', 'false');
-				document.body.style.overflow = 'hidden';
-			}
-
-			function closeLB() {
-				lb!.classList.remove('open');
-				lb!.setAttribute('aria-hidden', 'true');
-				document.body.style.overflow = '';
-				setTimeout(function () { lbImg!.src = ''; }, 200);
-			}
-
-			document.querySelectorAll('.design-row .design-img-card').forEach(function (card) {
-				card.addEventListener('click', function (e) {
-					e.preventDefault();
-					const img = card.querySelector('img') as HTMLImageElement;
-					const nameEl = card.querySelector('.overlay-name');
-					const catEl = card.querySelector('.overlay-tag');
-					openLB(img.src, img.alt, nameEl ? nameEl.textContent ?? '' : '', catEl ? catEl.textContent ?? '' : '');
-				});
-			});
-
-			lbClose.addEventListener('click', closeLB);
-			lbBackdrop.addEventListener('click', closeLB);
-			document.addEventListener('keydown', function (e) {
-				if (e.key === 'Escape') closeLB();
-			});
-		})();
-	</script>
 </Layout>
 
 <style>
@@ -765,69 +703,6 @@ const jsonLd = {
 	.a2 { opacity:0; animation: fadeUp .6s ease .20s forwards; }
 	.a3 { opacity:0; animation: fadeUp .6s ease .30s forwards; }
 	.a4 { opacity:0; animation: fadeUp .6s ease .40s forwards; }
-
-	/* ═══ LIGHTBOX ═══ */
-	#lightbox {
-		position: fixed; inset: 0; z-index: 900;
-		display: flex; align-items: center; justify-content: center;
-		opacity: 0; pointer-events: none;
-		transition: opacity 0.2s ease;
-	}
-	#lightbox.open { opacity: 1; pointer-events: all; }
-	#lightbox-backdrop {
-		position: absolute; inset: 0;
-		background: var(--lightbox-backdrop);
-		backdrop-filter: blur(6px);
-	}
-	#lightbox-frame {
-		position: relative; z-index: 1;
-		max-width: min(92vw, 1100px);
-		border-radius: var(--radius);
-		overflow: hidden;
-		box-shadow: 0 32px 80px var(--shadow-color-strong);
-		display: flex; flex-direction: column;
-		transform: scale(0.97);
-		transition: transform 0.2s ease;
-	}
-	#lightbox.open #lightbox-frame { transform: scale(1); }
-	#lightbox-img {
-		display: block; width: 100%;
-		max-height: 78vh; object-fit: contain;
-		background: var(--surface-card);
-	}
-	#lightbox-caption {
-		padding: 14px 20px;
-		background: var(--surface-cream);
-		border-top: 1px solid var(--border-on-light);
-		display: flex; align-items: center; justify-content: space-between; gap: 16px;
-	}
-	#lightbox-caption-text { min-width: 0; }
-	#lightbox-caption-name {
-		font-size: var(--fs-small); font-weight: 600;
-		color: var(--band-text-strong); margin-bottom: 3px;
-	}
-	#lightbox-caption-cat {
-		font-size: var(--fs-micro); font-weight: 600;
-		letter-spacing: 0.1em; text-transform: uppercase;
-		color: var(--band-text-dim);
-	}
-	#lightbox-more {
-		display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-		font-size: var(--fs-caption); font-weight: 600;
-		color: var(--band-text-strong); text-decoration: none;
-		transition: gap 0.2s ease;
-	}
-	#lightbox-more:hover { gap: 10px; color: var(--accent); }
-	#lightbox-more svg { width: 12px; height: 12px; }
-	#lightbox-close {
-		position: fixed; top: 16px; right: 20px; z-index: 2;
-		width: 38px; height: 38px; border-radius: 10px;
-		background: var(--surface); border: 1px solid var(--border);
-		color: var(--text-dim); font-size: var(--fs-h3); line-height: 1;
-		cursor: pointer; display: flex; align-items: center; justify-content: center;
-		transition: all 0.2s ease;
-	}
-	#lightbox-close:hover { color: var(--text); background: var(--text-faint); }
 
 	@media (max-width: 900px) {
 		.hero-grid { grid-template-columns: 1fr; }

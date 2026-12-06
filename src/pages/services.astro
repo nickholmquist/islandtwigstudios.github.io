@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import OfferCard from '../components/OfferCard.astro';
 import IntakeForm from '../components/IntakeForm.astro';
 import Testimonial from '../components/Testimonial.astro';
-import { testimonials, isReady } from '../data/testimonials';
+import { testimonialFor } from '../data/testimonials';
 ---
 
 <Layout
@@ -74,10 +74,10 @@ import { testimonials, isReady } from '../data/testimonials';
 	</section>
 
 	<!-- TESTIMONIAL (renders only once src/data/testimonials.ts has a real quote) -->
-	{isReady(testimonials.services) && (
+	{testimonialFor.services && (
 		<section class="services-band-soft">
 		<div class="content">
-			<Testimonial {...testimonials.services} />
+			<Testimonial {...testimonialFor.services} />
 		</div>
 		</section>
 	)}
