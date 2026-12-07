@@ -715,6 +715,9 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 @media (hover: hover) {
     #site :is(.hero-image, .hero-portrait, .portrait-card):hover { rotate: 0deg; translate: -2px -2px; box-shadow: var(--sh-lg); }
 }
+/* Homepage photo sits on the left, so it tilts the opposite way from About's */
+#site .portrait-card.nick-photo { rotate: -1.5deg; }
+@media (hover: hover) { #site .portrait-card.nick-photo:hover { rotate: 0deg; } }
 
 /* Forms */
 #site .intake-card { padding: 40px; }
