@@ -90,36 +90,56 @@ const navItems = [
 		</div>
 
 		<footer class="footer a-footer">
-			<div class="content">
-				<div class="social-row">
-					<a href={site.instagram} class="social-btn" aria-label="Instagram">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-							<rect x="2" y="2" width="20" height="20" rx="5"/>
-							<circle cx="12" cy="12" r="5"/>
-							<circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
-						</svg>
+			<div class="content footer-grid">
+				<div class="footer-col footer-brand">
+					<a href="/" class="footer-logo" aria-label="IslandTwig Studios home">
+						<img src="/images/brand/islandtwig-logo-cream.png" alt="" width="56" height="56" />
 					</a>
-					<a href={site.twitter} class="social-btn" aria-label="X / Twitter">
-						<svg viewBox="0 0 24 24" fill="currentColor">
-							<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-						</svg>
-					</a>
+					<p class="footer-tagline">Logos and full identities for teams and local businesses.</p>
+					<p class="footer-place">Run by Nick Holmquist in Salem, Utah. Working with clients anywhere.</p>
 				</div>
 
-				<a href={`mailto:${site.email}`} class="footer-email">{site.email}</a>
+				<div class="footer-col" role="navigation" aria-label="Footer">
+					<p class="footer-heading">Explore</p>
+					<ul class="footer-links">
+						<li><a href="/design">Brand Work</a></li>
+						<li><a href="/sports">Sports Work</a></li>
+						<li><a href="/services">Services</a></li>
+						<li><a href="/about">About</a></li>
+						<li><a href="/contact">Contact</a></li>
+					</ul>
+				</div>
 
-				<p class="footer-phone">
-					<a href={`tel:${site.phoneE164}`}>Call or text {site.phoneDisplay}</a>
-					<a href={`sms:${site.phoneE164}`} class="footer-sms">Text me</a>
-				</p>
-
-				<a href="/about" class="maker-mark">
-					<img class="maker-mark-icon" src="/images/brand/islandtwig-logo-cream.png" alt="" width="44" height="44" />
-					<span class="maker-mark-label">IslandTwig Studios is run by Nick Holmquist in Salem, Utah.</span>
-				</a>
-
-				<p class="footer-legal">&copy; 2026 {copyrightName} &middot; <a href="/contact" class="footer-legal-link">Contact</a> &middot; <a href="/privacy" class="footer-legal-link">Privacy</a></p>
+				<div class="footer-col">
+					<p class="footer-heading">Get in touch</p>
+					<a href={`mailto:${site.email}`} class="footer-email">{site.email}</a>
+					<p class="footer-phone">
+						<a href={`tel:${site.phoneE164}`}>Call or text {site.phoneDisplay}</a>
+						<a href={`sms:${site.phoneE164}`} class="footer-sms">Text me</a>
+					</p>
+					<div class="social-row">
+						<a href={site.instagram} class="social-btn" aria-label="Instagram">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<rect x="2" y="2" width="20" height="20" rx="5"/>
+								<circle cx="12" cy="12" r="5"/>
+								<circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+							</svg>
+						</a>
+						<a href={site.twitter} class="social-btn" aria-label="X / Twitter">
+							<svg viewBox="0 0 24 24" fill="currentColor">
+								<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+							</svg>
+						</a>
+					</div>
+				</div>
 			</div>
+
+			<div class="content footer-bottom">
+				<p class="footer-legal">&copy; 2026 {copyrightName} &middot; <a href="/privacy" class="footer-legal-link">Privacy</a></p>
+			</div>
+
+			<!-- Oversized wordmark, cropped by the bottom edge. Decorative. -->
+			<div class="footer-wordmark" aria-hidden="true">IslandTwig</div>
 		</footer>
 
 		<script src="/js/nav.js" is:inline></script>
@@ -128,47 +148,69 @@ const navItems = [
 
 <style>
 	/* ═══ FOOTER ═══
-	   Shared across every page via this layout, so it lives here
-	   rather than duplicated per-page the way it was on the static
-	   site (where it drifted slightly, e.g. About's padding-top was
-	   80px vs the homepage's 64px — standardized on the homepage's
-	   value here since that's this migration's proof-point page). */
-	.footer { padding: 64px 0 64px; text-align: center; }
+	   Shared by every page. Three columns (brand / explore / contact),
+	   sticker-style social buttons, and an oversized cropped wordmark.
+	   Black band; hard shadows are lilac here since black ones would
+	   vanish on it. Colors come from the neobrutalist tokens in
+	   global.css. */
+	.footer { padding: 72px 0 0; overflow: hidden; }
+	.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 48px; }
+	.footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 
-	.social-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 20px; }
+	.footer-logo img { width: 56px; height: 56px; display: block; }
+	.footer-tagline { font-family: var(--display); font-size: var(--fs-body-lg, 18px); line-height: 1.3; max-width: 300px; margin-top: 8px; }
+	.footer-place { font-size: var(--fs-small); line-height: 1.55; opacity: 0.7; max-width: 300px; }
 
-	.social-btn {
-		width: 38px; height: 38px; border-radius: 10px;
-		background: var(--text-faint); border: 1px solid var(--border);
-		display: flex; align-items: center; justify-content: center;
-		color: var(--text-dim); text-decoration: none; transition: all 0.25s ease;
+	.footer-heading {
+		font-size: var(--fs-micro); font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+		color: var(--lilac) !important; margin-bottom: 4px;
 	}
-	.social-btn:hover { background: var(--accent-dim); color: var(--text); border-color: var(--accent-dim); }
-	.social-btn svg { width: 17px; height: 17px; }
-
-	/* Uses --accent-bright, not --accent — the base purple was too dark
-	   to read as footer text on --bg-deep (same issue as the nav links). */
-	.footer-email { font-family: 'Fira Code', monospace; font-size: 12.5px; font-weight: 300; color: var(--accent-bright); text-decoration: none; letter-spacing: 0.02em; transition: color 0.25s ease; display: inline-block; margin-bottom: 10px; }
-	.footer-email:hover { color: var(--text-strong); }
+	.footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+	.footer-links a, .footer-email, .footer-phone a { font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
+	.footer-links a:hover, .footer-email:hover, .footer-phone a:hover { color: var(--yellow) !important; text-decoration: underline; text-underline-offset: 4px; }
 
 	/* Phone sits under the email. The "Text me" link only shows on
 	   phones (touch-first screens), where sms: links actually open
 	   a messaging app. */
-	.footer-phone { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; font-size: var(--fs-small); font-weight: 600; }
-	.footer-phone a { text-decoration: none; }
-	.footer-phone a:hover { text-decoration: underline; }
-	.footer-sms { display: none; border: 2px solid currentColor; padding: 3px 10px; }
-	@media (hover: none) and (max-width: 768px) { .footer-sms { display: inline-block; } }
+	.footer-phone { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+	.footer-sms { display: none !important; border: 2px solid currentColor; border-radius: var(--r-sm); padding: 3px 10px; }
+	@media (hover: none) and (max-width: 768px) { .footer-sms { display: inline-block !important; } }
 
-	.maker-mark { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 28px; text-decoration: none; }
-	/* Cream version of the IslandTwig logo, made for the black footer. */
-	.maker-mark-icon { width: 44px; height: 44px; opacity: 0.85; transition: opacity 0.3s ease; }
-	.maker-mark:hover .maker-mark-icon { opacity: 1; }
-	.maker-mark-label { font-size: var(--fs-label); font-weight: 400; letter-spacing: 0.06em; color: color-mix(in srgb, var(--text-on-dark) 40%, transparent); transition: color 0.3s ease; }
-	.maker-mark:hover .maker-mark-label { color: color-mix(in srgb, var(--text-on-dark) 55%, transparent); }
-	.footer-legal { font-size: var(--fs-label); color: color-mix(in srgb, var(--text-on-dark) 40%, transparent); }
-	.footer-legal-link { color: inherit; text-decoration: none; transition: color 0.2s; }
-	.footer-legal-link:hover { color: var(--text-on-dark); }
+	/* Sticker buttons: cream fill, lilac hard shadow, yellow on hover */
+	.social-row { display: flex; gap: 14px; margin-top: 10px; }
+	.social-btn {
+		width: 46px; height: 46px; border-radius: var(--r-sm);
+		display: flex; align-items: center; justify-content: center;
+		background: #fbf6ec; color: var(--k) !important;
+		border: 2.5px solid #fbf6ec; box-shadow: 4px 4px 0 var(--lilac);
+		transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s;
+	}
+	.social-btn:hover { background: var(--yellow); border-color: var(--yellow); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--lilac); }
+	.social-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+	.social-btn svg { width: 22px; height: 22px; }
+
+	/* Extra class so it outranks the shared .footer .content margin/padding */
+	.footer .content.footer-bottom { margin-top: 56px; padding-top: 20px; border-top: 1.5px solid rgba(251, 246, 236, 0.2); }
+	.footer-legal { font-size: var(--fs-label); opacity: 0.55; }
+	.footer-legal-link { color: inherit; text-decoration: none; }
+	.footer-legal-link:hover { text-decoration: underline; }
+
+	/* Huge cropped wordmark along the bottom edge */
+	.footer-wordmark {
+		font-family: var(--display); color: var(--lilac);
+		font-size: 14.2vw; line-height: 0.8; letter-spacing: -0.03em;
+		white-space: nowrap; text-align: center;
+		margin: 28px 0 -0.13em; user-select: none;
+	}
+
+	@media (max-width: 900px) {
+		.footer { padding-top: 56px; }
+		.footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+		.footer-brand { grid-column: 1 / -1; }
+	}
+	@media (max-width: 480px) {
+		.footer-grid { grid-template-columns: 1fr; }
+	}
 
 	/* .content is page-specific everywhere else (each page sets its
 	   own max-width), but the footer needs it too and Astro scopes
@@ -179,6 +221,7 @@ const navItems = [
 		margin: 0 auto;
 		padding: 0 48px;
 	}
+	@media (max-width: 600px) { .footer .content { padding: 0 24px; } }
 
 	/* Shared fade-up entrance animation. Was redefined per-page on the
 	   static site (every page had its own identical @keyframes fadeUp);

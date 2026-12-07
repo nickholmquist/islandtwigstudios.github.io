@@ -692,7 +692,6 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 /* Footer: black anchor band */
 #site .footer { background: var(--k); color: #fbf6ec; border-top: var(--bw) solid var(--k); }
 #site .footer :is(a, p, span) { color: #fbf6ec; }
-#site .footer .footer-email { color: var(--lilac); }
 
 /* Mobile menu panel */
 @media (max-width: 1024px) {
