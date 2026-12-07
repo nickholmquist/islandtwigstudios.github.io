@@ -737,7 +737,8 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
     #site .nav-toggle span { background: var(--k); height: 3px; }
 }
 
-/* ═══ Gallery tile hover caption (Brand Work + Sports Work) ═══
+/* ═══ Gallery tile hover caption (Brand Work, Sports Work, homepage grid) ═══
+   Also used by the homepage work grid (.design-img-card).
    A white caption bar with dark text that slides up from the bottom of
    the tile on hover or keyboard focus. Replaces the old dark gradient,
    whose label inherited the light theme's dark text and couldn't be read. */
@@ -750,7 +751,7 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 	transform: translateY(101%);
 	transition: transform 0.2s ease;
 }
-#site .gallery-tile:is(:hover, :focus-visible) .gallery-tile-overlay { transform: translateY(0); }
+#site :is(.gallery-tile, .design-img-card):is(:hover, :focus-visible) .gallery-tile-overlay { transform: translateY(0); }
 #site .gallery-tile-name { font-size: var(--fs-small); font-weight: 800; line-height: 1.3; color: var(--k); }
 #site .gallery-tile-cat {
 	font-size: var(--fs-micro); font-weight: 700; letter-spacing: 0.08em;

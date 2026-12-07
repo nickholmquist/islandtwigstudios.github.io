@@ -100,11 +100,9 @@ const jsonLd = {
 			{caseStudies.map((c) => (
 				<a href={c.href} class="design-img-card">
 					<img src={c.img} alt={c.alt} loading="lazy" />
-					<div class="design-img-overlay">
-						<div>
-							<div class="overlay-name">{c.name}</div>
-							<div class="overlay-tag">{c.tag}</div>
-						</div>
+					<div class="gallery-tile-overlay">
+						<div class="gallery-tile-name">{c.name}</div>
+						<div class="gallery-tile-cat">{c.tag}</div>
 					</div>
 				</a>
 			))}
@@ -342,21 +340,8 @@ const jsonLd = {
 
 	.design-img-card:hover img { transform: scale(1.03); }
 
-	.design-img-overlay {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(to top, var(--overlay-scrim) 0%, transparent 50%);
-		opacity: 0;
-		transition: opacity 0.3s ease;
-		display: flex;
-		align-items: flex-end;
-		padding: 14px;
-	}
-
-	.design-img-card:hover .design-img-overlay { opacity: 1; }
-
-	.overlay-name { font-size: var(--fs-small); font-weight: 600; color: var(--overlay-text); }
-	.overlay-tag { font-size: var(--fs-micro); color: var(--overlay-text-accent); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+	/* Hover caption (.gallery-tile-overlay/-name/-cat) is shared with
+	   Brand Work and Sports Work in global.css */
 
 	/* Five case studies: two wide on top, three below (6-column grid). */
 	.case-grid {
@@ -368,8 +353,6 @@ const jsonLd = {
 	.case-grid .design-img-card:nth-child(-n+2) { grid-column: span 3; }
 	.case-grid .design-img-card img { aspect-ratio: 4 / 3; }
 
-	/* Phones can't hover, so the project names stay visible there. */
-	@media (hover: none) { .design-img-overlay { opacity: 1; } }
 
 	.work-more { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 22px; }
 
