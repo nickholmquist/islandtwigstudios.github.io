@@ -55,9 +55,10 @@ const elevateIncludes = [
 		<div class="signature-grid service-anchor" id="brand-identity">
 			<div class="signature-text">
 				<p class="eyebrow">Main Package</p>
-				<h2>Brand Identity</h2>
-				<p class="price-tag">{prices.identity}</p>
-				<p class="signature-tagline">From overlooked to unforgettable.</p>
+				<div class="signature-title">
+					<h2>Brand Identity</h2>
+					<p class="price-tag">{prices.identity}</p>
+				</div>
 				<p class="signature-desc">The complete visual system around your logo, so everything from your sign to your social posts looks like the same business.</p>
 				<p class="includes-label">What's included</p>
 				<ul class="check-list signature-list">
@@ -180,7 +181,7 @@ const elevateIncludes = [
 </Layout>
 
 <style>
-	.signature-list { margin-bottom: 28px; max-width: 520px; }
+	.signature-list { margin-bottom: 24px; max-width: 520px; gap: 6px; }
 	.payment-note {
 		margin: 28px auto; max-width: 640px; text-align: center;
 		font-size: var(--fs-small); line-height: 1.6; color: var(--text-dim);
@@ -369,19 +370,17 @@ const elevateIncludes = [
 		margin-bottom: 10px;
 	}
 
-	.signature-tagline {
-		font-size: var(--fs-lead);
-		font-weight: 600;
-		color: var(--accent);
-		margin-bottom: 16px;
-	}
+	/* Heading and price on one line to save height */
+	.signature-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; }
+	.signature-title h2 { margin-bottom: 0; }
+	.signature-title .price-tag { margin: 0; }
 
 	.signature-desc {
 		font-size: var(--fs-body-lg);
 		font-weight: 400;
 		color: var(--text-dim);
-		line-height: 1.7;
-		margin-bottom: 28px;
+		line-height: 1.6;
+		margin-bottom: 20px;
 		max-width: 520px;
 	}
 
