@@ -30,8 +30,8 @@ const Tag = href ? 'a' : 'div';
 		{description && <p class="offer-desc">{description}</p>}
 		{listItems && listItems.length > 0 && (
 			<>
-				{listLabel && <div class="offer-list-label">{listLabel}</div>}
-				<ul>
+				{listLabel && <div class="includes-label">{listLabel}</div>}
+				<ul class="check-list">
 					{listItems.map((item) => <li>{item}</li>)}
 				</ul>
 			</>
@@ -121,37 +121,7 @@ const Tag = href ? 'a' : 'div';
 		margin-bottom: 18px;
 	}
 
-	.offer-list-label {
-		font-size: var(--fs-micro);
-		font-weight: 600;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--text-dim);
-		margin-bottom: 10px;
-	}
-
-	.offer-inner ul { list-style: none; padding: 0; margin: 0; }
-	.offer-inner li {
-		font-size: var(--fs-small);
-		font-weight: 400;
-		color: var(--text);
-		padding-left: 18px;
-		position: relative;
-		margin-bottom: 8px;
-		line-height: 1.5;
-	}
-	.offer-inner li::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 9px;
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--accent);
-		opacity: 0.5;
-	}
-	.offer-inner li:last-child { margin-bottom: 0; }
+	/* List label + checklist styles are shared in global.css (.includes-label, .check-list) */
 
 	.offer-footnote {
 		font-size: var(--fs-caption);

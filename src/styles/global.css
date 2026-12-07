@@ -779,3 +779,21 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 }
 .cross-link-text svg { width: 16px; height: 16px; }
 .cross-link:hover .cross-link-text { gap: 10px; }
+
+/* ═══ "What's included" checklists (Services packages) ═══ */
+.includes-label {
+	font-size: var(--fs-micro); font-weight: 800; letter-spacing: 0.12em;
+	text-transform: uppercase; color: var(--purple, var(--accent)); margin-bottom: 10px;
+}
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+.check-list li {
+	position: relative; padding-left: 28px;
+	font-size: var(--fs-small); line-height: 1.5; color: var(--text);
+}
+/* Small yellow sticker with a check mark */
+.check-list li::before {
+	content: '\2713'; position: absolute; left: 0; top: 1px;
+	width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+	font-size: 11px; font-weight: 900; line-height: 1; color: var(--k, #111);
+	background: var(--yellow, #ffd34e); border: 2px solid var(--k, #111); border-radius: 5px;
+}

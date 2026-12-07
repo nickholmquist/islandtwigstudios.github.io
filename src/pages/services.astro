@@ -5,6 +5,31 @@ import { prices } from '../data/site';
 import IntakeForm from '../components/IntakeForm.astro';
 import Testimonial from '../components/Testimonial.astro';
 import { testimonialFor } from '../data/testimonials';
+
+// What each package includes. Logo matches what Lighthouse received;
+// Identity is everything in Logo plus the system around it (confirmed by Nick, Dec 2026).
+const logoIncludes = [
+	'2 to 3 initial logo concepts to choose from',
+	'3 rounds of revisions on your chosen direction',
+	'Up to 3 versions: primary, social media icon, and an alternate stacked or horizontal layout',
+	'Every file format you need (AI, EPS, SVG, PDF, PNG, JPG) in full color, white and black',
+	'A one-page usage guide so you know which file to use where',
+];
+const identityIncludes = [
+	'Everything in Logo Design',
+	'A discovery call and questionnaire, so the brand is built from your story',
+	'A color palette with exact codes for print and screen',
+	'Fonts chosen and paired for headlines and body text',
+	'Supporting graphics, like patterns, icons or shapes, that make the brand recognizable even without the logo',
+	'A full brand guide',
+	'Starter pieces, like business cards, social media templates and an email signature',
+];
+const elevateIncludes = [
+	'Shirts, hats, hoodies and stickers',
+	'Jerseys and team uniforms',
+	'Signs, banners and print pieces',
+	'Social media graphics and templates',
+];
 ---
 
 <Layout
@@ -34,6 +59,10 @@ import { testimonialFor } from '../data/testimonials';
 				<p class="price-tag">{prices.identity}</p>
 				<p class="signature-tagline">From overlooked to unforgettable.</p>
 				<p class="signature-desc">The complete visual system that gives your brand consistency, personality, and something to stand behind. Whether you're building a new identity from scratch or replacing one that's run its course, this is where a logo becomes a full identity: color, type, and a system built to work everywhere your brand shows up.</p>
+				<p class="includes-label">What's included</p>
+				<ul class="check-list signature-list">
+					{identityIncludes.map((item) => <li>{item}</li>)}
+				</ul>
 				<a href="/next-chapter-session" class="btn-signature">Start Your Next Chapter</a>
 			</div>
 			<div class="signature-image">
@@ -51,6 +80,8 @@ import { testimonialFor } from '../data/testimonials';
 				name="Logo Design"
 				price={prices.logo}
 				description="A custom logo built around who you are, not a template you found online."
+				listLabel="What's included"
+				listItems={logoIncludes}
 			/>
 			<OfferCard
 				image="/images/services/tier-system.jpg"
@@ -58,9 +89,14 @@ import { testimonialFor } from '../data/testimonials';
 				id="elevate"
 				name="Elevate the Identity"
 				price={prices.elevate}
-				description="Turn your brand into something people actually want to wear, use, and show off, from merch and swag to the social graphics and supporting materials that carry it everywhere."
+				tagline="Merch, signage and social graphics for the brand you already have."
+				description="Already have a logo you love, whether I designed it or not? Turn it into things people actually want to wear, use and show off."
+				listLabel="Popular pieces"
+				listItems={elevateIncludes}
 			/>
 		</div>
+
+		<p class="payment-note">Payment is 50% to start and 50% before final files are delivered. Every project gets a quote after a free 30-minute call.</p>
 
 		<!-- CUSTOM TIER -->
 		<a href="#start" class="custom-tier a7">
@@ -144,6 +180,12 @@ import { testimonialFor } from '../data/testimonials';
 </Layout>
 
 <style>
+	.signature-list { margin-bottom: 28px; max-width: 520px; }
+	.payment-note {
+		margin: 28px auto; max-width: 640px; text-align: center;
+		font-size: var(--fs-small); line-height: 1.6; color: var(--text-dim);
+	}
+
 	/* Clears the fixed nav when the homepage's service cards link here */
 	.service-anchor, :global(#logo-design), :global(#elevate) { scroll-margin-top: 110px; }
 
