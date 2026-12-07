@@ -124,6 +124,52 @@ const {
 	</section>
 </Layout>
 
+<script>
+	// Hides the frame of any case-study image that isn't on the server yet
+	// (Nick is still gathering some source files), so readers never see an
+	// empty box. Once a file is uploaded it shows up on its own; nothing
+	// here needs to change. Checks every image up front, so lazy-loaded
+	// ones below the fold are handled before the reader scrolls to them.
+	(function () {
+		// Outermost wrapper first, so a block's caption is hidden with its image.
+		const FRAMES = ['.study-image-block', '.study-hero-image', '.recognition-image', '.study-image'];
+		const GROUPS = '.image-pair, .image-trio, .ceremony-pair';
+
+		function hideFrame(img: HTMLImageElement) {
+			let frame: HTMLElement = img;
+			for (const sel of FRAMES) {
+				const found = img.closest(sel) as HTMLElement | null;
+				if (found) { frame = found; break; }
+			}
+			frame.style.display = 'none';
+
+			// In a pair or trio, let the remaining images fill the row,
+			// or drop the whole group if none are left.
+			const group = frame.closest(GROUPS) as HTMLElement | null;
+			if (group) {
+				const left = Array.from(group.querySelectorAll<HTMLElement>(':scope > *')).filter((el) => el.style.display !== 'none');
+				if (left.length === 0) group.style.display = 'none';
+				else group.style.gridTemplateColumns = 'repeat(' + left.length + ', 1fr)';
+			}
+
+			// The Utah Flag recognition card goes to one text column.
+			const card = frame.closest('.recognition-card') as HTMLElement | null;
+			if (card) card.style.gridTemplateColumns = '1fr';
+		}
+
+		const imgs = Array.from(document.querySelectorAll<HTMLImageElement>('img[src^="/images/case-studies/"]'));
+		const checked = new Map<string, Promise<boolean>>();
+		imgs.forEach(function (img) {
+			const src = img.getAttribute('src')!;
+			if (!checked.has(src)) {
+				checked.set(src, fetch(src, { method: 'HEAD' }).then((r) => r.ok).catch(() => true));
+			}
+			checked.get(src)!.then(function (ok) { if (!ok) hideFrame(img); });
+			img.addEventListener('error', function () { hideFrame(img); });
+		});
+	})();
+</script>
+
 <style>
 	/* ═══ BACK LINK ═══ */
 
