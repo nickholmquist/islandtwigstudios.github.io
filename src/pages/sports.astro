@@ -481,35 +481,9 @@ const galleryTiles = [
 
 	.gallery-tile:hover img { transform: scale(1.04); }
 
-	.gallery-tile-overlay {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(to top, rgba(17,17,16,0.92) 0%, rgba(17,17,16,0.3) 50%, transparent 80%);
-		display: flex;
-		align-items: flex-end;
-		padding: 16px;
-		opacity: 0;
-		transition: opacity 0.3s ease;
-	}
-
-	.gallery-tile:hover .gallery-tile-overlay,
-	.gallery-tile:focus-visible .gallery-tile-overlay { opacity: 1; }
 	.gallery-tile:focus-visible { outline: 3px solid var(--purple, var(--accent)); outline-offset: 3px; }
 
-	.gallery-tile-name {
-		font-size: var(--fs-small);
-		font-weight: 600;
-		color: var(--text);
-	}
-
-	.gallery-tile-cat {
-		font-size: var(--fs-micro);
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--accent-bright);
-		margin-top: 3px;
-	}
+	/* Hover caption (.gallery-tile-overlay/-name/-cat) is shared in global.css */
 
 	.gallery-tile-note {
 		font-size: var(--fs-micro);
