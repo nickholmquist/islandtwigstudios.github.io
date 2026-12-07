@@ -43,7 +43,7 @@ const items = [
 					Showing the templates themselves sells the offer better
 					than a photo of you does.
 				-->
-				<div class="hero-portrait">
+				<div class="portrait-card hero-portrait">
 					<img src="/images/ProfilePic.JPEG" alt="Nick Holmquist" />
 				</div>
 			</div>
@@ -168,17 +168,8 @@ const items = [
 	.tsk-hero .reassure { font-size: var(--fs-small); font-style: italic; color: var(--text-dim); margin-bottom: 22px; }
 	.tsk-hero .btn { margin-top: 4px; }
 
-	.hero-portrait {
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		padding: 20px;
-		display: flex; align-items: center; justify-content: center;
-	}
-	.hero-portrait img {
-		width: 100%; max-width: 260px; aspect-ratio: 1 / 1;
-		object-fit: cover; border-radius: var(--radius-sm);
-	}
+	/* Photo frame is the shared .portrait-card (global.css), same as About */
+	.hero-portrait { justify-self: center; }
 
 	/* ═══ WHAT'S INSIDE ═══ */
 	.sec { padding: 72px 0; }

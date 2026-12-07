@@ -228,13 +228,12 @@ import { site } from '../data/site';
 	.logo {
 		width: 56px;
 		height: 56px;
-		border-radius: 14px;
+		border-radius: var(--r-sm, 6px);
 		object-fit: cover;
 		flex-shrink: 0;
-		box-shadow:
-			0 1px 1px rgba(0,0,0,0.2),
-			0 4px 12px rgba(0,0,0,0.15),
-			inset 0 1px 0 rgba(255,255,255,0.03);
+		background: #fff;
+		border: 2.5px solid var(--k, #111);
+		box-shadow: 3px 3px 0 var(--k, #111);
 	}
 
 	.hero-text h1 {
@@ -380,6 +379,6 @@ import { site } from '../data/site';
 		.content { padding: 0 20px; }
 		.hero { gap: 14px; }
 		.hero-text h1 { font-size: var(--fs-h3); }
-		.logo { width: 48px; height: 48px; border-radius: 12px; }
+		.logo { width: 48px; height: 48px; }
 	}
 </style>

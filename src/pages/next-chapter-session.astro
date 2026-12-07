@@ -214,7 +214,7 @@ import IntakeForm from '../components/IntakeForm.astro';
 					<p class="body">My approach is simple: research before design, built for the real world, made to last. I don't design logos from a template. I build identities that people are proud to represent, wherever they show up.</p>
 					<a href="/about" class="btn btn-primary" style="margin-top: 8px;">More about me</a>
 				</div>
-				<div class="nick-portrait">
+				<div class="portrait-card nick-portrait">
 					<img src="/images/ProfilePic.JPEG" alt="Nick Holmquist" />
 				</div>
 			</div>
@@ -447,33 +447,8 @@ import IntakeForm from '../components/IntakeForm.astro';
 	   the --lw-* bridging the light-band sections use). */
 
 	.nick-split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
-	.nick-portrait {
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--lw-radius);
-		padding: 24px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		position: relative;
-		overflow: hidden;
-	}
-	.nick-portrait::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: radial-gradient(ellipse at 30% 20%, var(--accent-dim), transparent 60%);
-		opacity: 0.5;
-	}
-	.nick-portrait img {
-		position: relative;
-		z-index: 1;
-		width: 100%;
-		max-width: 260px;
-		aspect-ratio: 1 / 1;
-		object-fit: cover;
-		border-radius: var(--lw-radius-sm);
-	}
+	/* Photo frame is the shared .portrait-card (global.css), same as About and the homepage */
+	.nick-portrait { justify-self: center; }
 
 	/* ═══ LEGACY SESSION EXPLAINER ═══ */
 
