@@ -4,16 +4,33 @@ import GalleryLightbox from '../components/GalleryLightbox.astro';
 import { site } from '../data/site';
 
 // "More Brand & Identity Work" grid. Local business and nonprofit work leads.
-// Each tile opens its image larger in the lightbox.
+// Each tile opens its image larger in the lightbox. `extras` adds more
+// images to that tile's lightbox, browsed with the arrow buttons, arrow keys, or a swipe.
 const galleryTiles = [
 	{ img: '/images/gallery/nailsbyaubs.jpg', alt: 'Nails by Aubs', name: 'Nails by Aubs', cat: 'Brand Identity · Local Business' },
 	{ img: '/images/gallery/making-waves.jpg', alt: 'Making Waves Charity', name: 'Making Waves', cat: 'Brand Identity · Nonprofit' },
 	{ img: '/images/gallery/golden-hour-seats.jpg', alt: 'Golden Hour Seats', name: 'Golden Hour Seats', cat: 'Brand Identity · Logo' },
 	{ img: '/images/gallery/triloop.jpg', alt: 'Triloop / Global Armory', name: 'Triloop', cat: 'Brand Identity · Logo' },
-	{ img: '/images/gallery/bounce.jpg', alt: 'Bounce Messenger', name: 'Bounce Messenger', cat: 'Brand Identity · App', id: 'bounce-messenger' },
-	{ img: '/images/gallery/get-it-write.jpg', alt: 'Get It Write', name: 'Get It Write', cat: 'Brand Identity · Logo' },
+	{
+		img: '/images/gallery/bounce.jpg', alt: 'Bounce Messenger', name: 'Bounce Messenger', cat: 'Brand Identity · App', id: 'bounce-messenger',
+		extras: [
+			{ src: '/images/bounce-logo.jpg', alt: 'Bounce Messenger logo' },
+			{ src: '/images/bounce-colors.jpg', alt: 'Bounce Messenger mark in four brand colors' },
+			{ src: '/images/bounce-app.jpg', alt: 'Bounce Messenger app icon on an iPhone home screen' },
+			{ src: '/images/bounce-merch.jpg', alt: 'Bounce Messenger hoodie and cap' },
+		],
+	},
+	{ img: '/images/gallery/giw-square.png', alt: 'Get It Write brand board: logo, GIW mark, colors, pattern, cap and sweater', name: 'Get It Write', cat: 'Brand Identity · Logo' },
 	{ img: '/images/gallery/threaded-cactus.jpg', alt: 'Threaded Cactus Co', name: 'Threaded Cactus Co', cat: 'Brand Identity · Retail' },
-	{ img: '/images/gallery/n-monogram.jpg', alt: 'N Monogram personal mark', name: 'N Monogram', cat: 'Personal Mark' },
+	{
+		img: '/images/gallery/n-monogram.jpg', alt: 'N Monogram personal mark', name: 'N Monogram', cat: 'Personal Mark',
+		extras: [
+			{ src: '/images/n-orange.jpg', alt: 'N Monogram in orange' },
+			{ src: '/images/n-frost.jpg', alt: 'N Monogram in frost blue' },
+			{ src: '/images/n-purple.jpg', alt: 'N Monogram in purple' },
+			{ src: '/images/n-teal.jpg', alt: 'N Monogram in teal' },
+		],
+	},
 ];
 ---
 
@@ -106,7 +123,7 @@ const galleryTiles = [
 
 			<div class="gallery-grid">
 				{galleryTiles.map((t) => (
-					<button type="button" class="gallery-tile" id={t.id} aria-haspopup="dialog" aria-label={`View ${t.name} larger`}>
+					<button type="button" class="gallery-tile" id={t.id} aria-haspopup="dialog" aria-label={`View ${t.name} larger`} data-gallery={t.extras ? JSON.stringify([{ src: t.img, alt: t.alt }, ...t.extras]) : undefined}>
 						<img src={t.img} alt={t.alt} loading="lazy" />
 						<div class="gallery-tile-overlay">
 							<div>
