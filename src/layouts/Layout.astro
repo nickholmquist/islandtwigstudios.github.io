@@ -195,9 +195,9 @@ const navItems = [
 	.footer-legal-link { color: inherit; text-decoration: none; }
 	.footer-legal-link:hover { text-decoration: underline; }
 
-	/* Huge cropped wordmark along the bottom edge */
+	/* Huge cropped wordmark along the bottom edge, a dim lilac so it reads as background texture */
 	.footer-wordmark {
-		font-family: var(--display); color: var(--lilac);
+		font-family: var(--display); color: color-mix(in srgb, var(--lilac) 16%, var(--k));
 		font-size: 14.2vw; line-height: 0.8; letter-spacing: -0.03em;
 		white-space: nowrap; text-align: center;
 		margin: 28px 0 -0.13em; user-select: none;
