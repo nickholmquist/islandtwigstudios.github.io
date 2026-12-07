@@ -97,7 +97,7 @@ const elevateIncludes = [
 			/>
 		</div>
 
-		<p class="payment-note">Payment is 50% to start and 50% before final files are delivered. Every project gets a quote after a free 30-minute call.</p>
+		<p class="payment-note">Payment is 50% to start and 50% before final files are delivered.</p>
 
 		<!-- CUSTOM TIER -->
 		<a href="#start" class="custom-tier a7">
@@ -253,27 +253,7 @@ const elevateIncludes = [
 		line-height: 1.7;
 	}
 
-	/* Uses --accent-bright, not --accent — sits directly on the dark
-	   ink header, and the base purple is too dark to read there. */
-	.availability {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		margin-top: 18px;
-		font-size: var(--fs-caption);
-		font-weight: 500;
-		color: var(--accent-bright);
-		letter-spacing: 0.02em;
-	}
-
-	.availability::before {
-		content: '';
-		width: 7px;
-		height: 7px;
-		border-radius: 50%;
-		background: var(--accent-bright);
-		box-shadow: 0 0 8px color-mix(in srgb, var(--accent-bright) 60%, transparent);
-	}
+	/* "Available for new projects" badge is shared in global.css (.availability) */
 
 	/* ═══ CUSTOM TIER ═══ */
 

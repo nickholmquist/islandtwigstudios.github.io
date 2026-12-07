@@ -47,7 +47,7 @@ const galleryTiles = [
 				<p class="eyebrow">Design</p>
 				<h1>Brand & identity design.</h1>
 				<p class="header-tagline">Identity for businesses and teams ready to be taken seriously. Logos, marks, and brand systems built from research, not templates.</p>
-				<div class="availability-bar">Available for new projects</div>
+				<div class="availability">Available for new projects</div>
 			</div>
 			<div class="header-right">
 				<a href="/next-chapter-session" class="btn btn-primary">Start Your Next Chapter</a>
@@ -238,32 +238,7 @@ const galleryTiles = [
 		margin-bottom: 14px;
 	}
 
-	/* Availability indicator. Uses --accent-bright, not --accent — sits
-	   directly on the dark ink header, and the base purple is too dark
-	   to read there. */
-	.availability-bar {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		font-size: var(--fs-caption);
-		font-weight: 500;
-		color: var(--accent-bright);
-		letter-spacing: 0.02em;
-	}
-
-	.availability-bar::before {
-		content: '';
-		width: 7px; height: 7px;
-		border-radius: 50%;
-		background: var(--accent-bright);
-		box-shadow: 0 0 8px color-mix(in srgb, var(--accent-bright) 60%, transparent);
-		animation: pulse 2.4s ease-in-out infinite;
-	}
-
-	@keyframes pulse {
-		0%, 100% { opacity: 1; box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent); }
-		50% { opacity: 0.6; box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 80%, transparent); }
-	}
+	/* "Available for new projects" badge is shared in global.css (.availability) */
 
 	/* Primary + secondary stacked; stretch makes both match the wider one. */
 	.header-right {

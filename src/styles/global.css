@@ -797,3 +797,24 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 	font-size: 11px; font-weight: 900; line-height: 1; color: var(--k, #111);
 	background: var(--yellow, #ffd34e); border: 2px solid var(--k, #111); border-radius: 5px;
 }
+
+/* ═══ "Available for new projects" badge (Services, Brand Work, Sports Work) ═══
+   White sticker with the black outline and a small hard shadow, plus a
+   softly pulsing green "live" dot. */
+.availability {
+	display: inline-flex; align-items: center; gap: 9px;
+	margin-top: 18px; padding: 6px 12px;
+	font-size: var(--fs-caption); font-weight: 800; letter-spacing: 0.04em; color: var(--k, #111);
+	background: #fff; border: 2.5px solid var(--k, #111); border-radius: var(--r-sm, 6px);
+	box-shadow: 3px 3px 0 var(--k, #111);
+}
+.availability::before {
+	content: ''; width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0;
+	background: #2fbf5b; border: 1.5px solid var(--k, #111);
+	animation: availability-pulse 2.4s ease-in-out infinite;
+}
+@keyframes availability-pulse {
+	0%, 100% { box-shadow: 0 0 0 0 rgba(47, 191, 91, 0.55); }
+	50% { box-shadow: 0 0 0 5px rgba(47, 191, 91, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .availability::before { animation: none; } }
