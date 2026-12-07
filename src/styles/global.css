@@ -399,6 +399,40 @@ nav {
    Every page uses the same .footer class. */
 .footer { background: var(--bg-deep); }
 
+/* ═══ Framed portrait (About hero + homepage "I'm Nick") ═══
+   Photo set inside a padded frame like a print; the neobrutalist layer
+   below adds the outline, hard shadow and tilt. */
+.portrait-card {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 22px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 340px;
+	position: relative;
+	overflow: hidden;
+}
+.portrait-card::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(ellipse at 30% 20%, var(--accent-dim), transparent 60%);
+	opacity: 0.5;
+}
+.portrait-card img {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	height: auto;
+	border-radius: var(--radius-sm);
+	box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.about-hero .portrait-card { margin-bottom: 16px; margin-left: auto; }
+
 /* Nav's own breakpoint, wider than the page-content 768px breakpoint
    used elsewhere: five plain links (Home, Brand Work, Sports Work,
    Services, About) plus the "Let's Work Together" button start
@@ -677,9 +711,9 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 /* Hero images get one playful tilt per page; they straighten on hover.
    Uses the standalone rotate/translate properties so page entrance
    animations (which animate transform) don't cancel the tilt. */
-#site :is(.hero-image, .hero-portrait, .about-hero .portrait-card) { rotate: 1.5deg; transition: rotate 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease; }
+#site :is(.hero-image, .hero-portrait, .portrait-card) { rotate: 1.5deg; transition: rotate 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease; }
 @media (hover: hover) {
-    #site :is(.hero-image, .hero-portrait, .about-hero .portrait-card):hover { rotate: 0deg; translate: -2px -2px; box-shadow: var(--sh-lg); }
+    #site :is(.hero-image, .hero-portrait, .portrait-card):hover { rotate: 0deg; translate: -2px -2px; box-shadow: var(--sh-lg); }
 }
 
 /* Forms */

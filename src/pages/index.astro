@@ -143,7 +143,7 @@ const jsonLd = {
 	<!-- WHO YOU'LL WORK WITH -->
 	<Band variant="dark" class="nick-band">
 		<div class="nick-split">
-			<div class="nick-photo">
+			<div class="portrait-card nick-photo">
 				<img src="/images/ProfilePic.JPEG" alt="Nick Holmquist" loading="lazy" />
 			</div>
 			<div class="nick-text">
@@ -396,8 +396,8 @@ const jsonLd = {
 		margin-bottom: 18px;
 	}
 	.nick-text :global(.btn) { margin-top: 8px; }
-	.nick-photo { max-width: 340px; justify-self: center; overflow: hidden; }
-	.nick-photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+	/* Frame look comes from the shared .portrait-card (global.css), same as About */
+	.nick-photo { justify-self: center; }
 
 	/* ═══ CLOSING CTA ═══ */
 

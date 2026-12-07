@@ -266,39 +266,7 @@ import { site } from '../data/site';
 
 	/* ═══ RIGHT COLUMN ═══ */
 
-	.portrait-card {
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius);
-		padding: 22px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		margin-bottom: 16px;
-		margin-left: auto;
-		max-width: 340px;
-		position: relative;
-		overflow: hidden;
-	}
-
-	.portrait-card::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: radial-gradient(ellipse at 30% 20%, var(--accent-dim), transparent 60%);
-		opacity: 0.5;
-	}
-
-	.portrait-card img {
-		position: relative;
-		z-index: 1;
-		width: 100%;
-		aspect-ratio: 1 / 1;
-		object-fit: cover;
-		height: auto;
-		border-radius: var(--radius-sm);
-		box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-	}
+	/* .portrait-card (the framed photo) is shared with the homepage; it lives in global.css */
 
 	.contact-card {
 		background: var(--surface);
@@ -353,10 +321,9 @@ import { site } from '../data/site';
 	   too dark to read there (same issue as the footer email). */
 	.contact-email {
 		display: inline-block;
-		font-family: 'Fira Code', monospace;
-		font-size: 12.5px;
-		font-weight: 300;
-		color: var(--accent-bright);
+		font-size: var(--fs-small);
+		font-weight: 600;
+		color: var(--purple, var(--accent));
 		text-decoration: none;
 		letter-spacing: 0.02em;
 		transition: color 0.25s ease;
@@ -377,7 +344,7 @@ import { site } from '../data/site';
 	@media (max-width: 900px) {
 		.two-col { grid-template-columns: 1fr; gap: 48px; }
 		.principle-list { grid-template-columns: 1fr; }
-		.portrait-card { margin-left: auto; margin-right: auto; }
+		.about-hero .portrait-card { margin-left: auto; margin-right: auto; }
 	}
 
 	@media (max-width: 768px) {
@@ -389,7 +356,6 @@ import { site } from '../data/site';
 
 	@media (max-width: 480px) {
 		.content { padding: 0 20px; }
-		.portrait-card { padding: 32px; }
 		.contact-card { padding: 22px; }
 	}
 </style>
