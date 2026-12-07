@@ -624,9 +624,10 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
     .testimonial-card) {
     background: #fff; color: var(--k); border: var(--bw) solid var(--k); border-radius: var(--r); box-shadow: var(--sh);
 }
-#site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card) { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+/* Only cards that are links lift on hover, so nothing looks clickable that isn't */
+#site a:is(.services-teaser-card, .offer-card, .featured-card, .explore-card) { transition: transform 0.15s ease, box-shadow 0.15s ease; text-decoration: none; color: var(--k); }
 @media (hover: hover) {
-    #site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card):hover { transform: translate(-3px, -3px); box-shadow: var(--sh-lg); }
+    #site a:is(.services-teaser-card, .offer-card, .featured-card, .explore-card):hover { transform: translate(-3px, -3px); box-shadow: var(--sh-lg); }
 }
 
 /* Images and image tiles: outlined, hard shadow, square corners */

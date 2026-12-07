@@ -33,9 +33,9 @@ const proofItems = [
 ];
 
 const services = [
-	{ name: 'Logo Design', price: prices.logo, text: 'A custom logo built around who you are.' },
-	{ name: 'Brand Identity', price: prices.identity, text: 'Logo, colors, type and a system that works everywhere.' },
-	{ name: 'Elevate the Identity', price: prices.elevate, text: 'Merch, signage and social graphics for the brand you have.' },
+	{ name: 'Logo Design', href: '/services#logo-design', price: prices.logo, text: 'A custom logo built around who you are.' },
+	{ name: 'Brand Identity', href: '/services#brand-identity', price: prices.identity, text: 'Logo, colors, type and a system that works everywhere.' },
+	{ name: 'Elevate the Identity', href: '/services#elevate', price: prices.elevate, text: 'Merch, signage and social graphics for the brand you have.' },
 ];
 
 const jsonLd = {
@@ -123,11 +123,12 @@ const jsonLd = {
 		</div>
 		<div class="services-teaser-grid">
 			{services.map((sv) => (
-				<div class="services-teaser-card">
+				<a href={sv.href} class="services-teaser-card">
 					<h3>{sv.name}</h3>
 					<p class="price-tag">{sv.price}</p>
 					<p>{sv.text}</p>
-				</div>
+					<span class="card-more">Learn more &rarr;</span>
+				</a>
 			))}
 		</div>
 	</Band>
@@ -292,6 +293,10 @@ const jsonLd = {
 		color: var(--text-on-dark);
 		margin-bottom: 2px;
 	}
+
+	.services-teaser-card { display: flex; flex-direction: column; }
+	.card-more { margin-top: auto; padding-top: 12px; font-size: var(--fs-small); font-weight: 700; color: var(--accent); }
+	.services-teaser-card:hover .card-more { text-decoration: underline; text-underline-offset: 4px; }
 
 	.services-teaser-card p {
 		font-size: var(--fs-small);

@@ -12,13 +12,14 @@ interface Props {
 	footnote?: string;
 	href?: string;
 	price?: string;
+	id?: string;
 }
 
-const { image, imageAlt, name, tagline, description, listLabel, listItems, footnote, href, price } = Astro.props;
+const { image, imageAlt, name, tagline, description, listLabel, listItems, footnote, href, price, id } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 
-<Tag class="offer-card" {...(href ? { href } : {})}>
+<Tag class="offer-card" id={id} {...(href ? { href } : {})}>
 	<div class="offer-image">
 		<img src={image} alt={imageAlt} />
 	</div>
