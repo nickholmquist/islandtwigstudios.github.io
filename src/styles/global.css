@@ -724,3 +724,20 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 @media (hover: none) {
 	#site .gallery-tile-overlay { transform: none; }
 }
+
+/* ═══ Cross-link between Brand Work and Sports Work ═══
+   One quiet line near the bottom of each page pointing to the other
+   side, for visitors who landed on the wrong one. */
+.cross-link {
+	display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 12px;
+	margin: 56px auto 40px; text-decoration: none; text-align: center;
+}
+.cross-link-kicker { font-size: var(--fs-small); color: var(--text-dim); }
+.cross-link-text {
+	display: inline-flex; align-items: center; gap: 6px;
+	font-size: var(--fs-body); font-weight: 800; color: var(--purple, var(--accent));
+	text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+	transition: gap 0.2s ease;
+}
+.cross-link-text svg { width: 16px; height: 16px; }
+.cross-link:hover .cross-link-text { gap: 10px; }
