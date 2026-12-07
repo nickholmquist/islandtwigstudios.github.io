@@ -115,20 +115,6 @@ const jsonLd = {
 		</div>
 	</Band>
 
-	<!-- PROOF -->
-	<Band variant="soft" class="proof-band">
-		<ul class="proof-strip">
-			{proofItems.map((item) => (
-				<li>
-					<a href={item.href} class="proof-item">
-						<strong class="proof-title">{item.title}</strong>
-						<span class="proof-text">{item.text}</span>
-					</a>
-				</li>
-			))}
-		</ul>
-	</Band>
-
 	<!-- SERVICES + STARTING PRICES -->
 	<Band variant="dark" class="services-teaser-band">
 		<div class="work-header">
@@ -156,16 +142,28 @@ const jsonLd = {
 	<!-- WHO YOU'LL WORK WITH -->
 	<Band variant="dark" class="nick-band">
 		<div class="nick-split">
+			<div class="nick-photo">
+				<img src="/images/ProfilePic.JPEG" alt="Nick Holmquist" loading="lazy" />
+			</div>
 			<div class="nick-text">
 				<Eyebrow>Who you'll work with</Eyebrow>
 				<h2>I&rsquo;m Nick.</h2>
 				<p>IslandTwig Studios is just me, a designer in Salem, Utah, working with clients anywhere. You work directly with me from the first call to the final files, with clear timelines and fast replies.</p>
 				<Button href="/about" variant="secondary">More about me</Button>
 			</div>
-			<div class="nick-photo">
-				<img src="/images/ProfilePic.JPEG" alt="Nick Holmquist" loading="lazy" />
-			</div>
 		</div>
+
+		<!-- Proof: plain text, not boxes, so it reads as part of Nick's story -->
+		<ul class="proof-strip">
+			{proofItems.map((item) => (
+				<li>
+					<a href={item.href} class="proof-item">
+						<strong class="proof-title">{item.title}</strong>
+						<span class="proof-text">{item.text}</span>
+					</a>
+				</li>
+			))}
+		</ul>
 	</Band>
 
 	<!-- CLOSING CTA -->
@@ -206,7 +204,6 @@ const jsonLd = {
 	   needs :global() to match. */
 
 	:global(.hero-section) { padding: 48px 0 72px; }
-	:global(.proof-band) { padding: 40px 0; }
 	:global(.testimonial-band) { padding: 72px 0; }
 	:global(.services-teaser-band) { padding: 64px 0; }
 	:global(.work-band) { padding: 64px 0 48px; }
@@ -261,19 +258,18 @@ const jsonLd = {
 	.hero-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
 	.hero-tile:hover img { transform: scale(1.04); }
 
-	/* ═══ PROOF STRIP ═══
-	   Three short credentials under the hero. Card look (outline,
-	   shadow) comes from the shared card list in global.css. */
+	/* ═══ PROOF (inside the "I'm Nick" band) ═══
+	   Plain text columns divided by thin rules, deliberately not
+	   cards, so the page isn't one box row after another. */
 	.proof-strip {
-		list-style: none; margin: 0; padding: 0;
-		display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+		list-style: none; margin: 48px 0 0; padding: 28px 0 0;
+		border-top: 2px solid var(--k, #111);
+		display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
 	}
-	.proof-item {
-		display: flex; flex-direction: column; gap: 6px; height: 100%;
-		padding: 18px 20px; text-decoration: none;
-	}
-	.proof-title { font-size: var(--fs-body); font-weight: 800; line-height: 1.3; }
-	.proof-text { font-size: var(--fs-small); line-height: 1.5; color: var(--band-text-dim); }
+	.proof-item { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit; }
+	.proof-title { font-size: var(--fs-body); font-weight: 800; line-height: 1.3; color: var(--text-strong); }
+	.proof-item:hover .proof-title { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+	.proof-text { font-size: var(--fs-small); line-height: 1.5; color: var(--text-dim); }
 
 	/* ═══ SERVICES TEASER (dark band) ═══ */
 
@@ -377,7 +373,7 @@ const jsonLd = {
 	   sibling entry (.nick-photo) in global.css's image list. */
 	.nick-split {
 		display: grid;
-		grid-template-columns: 1.3fr 0.7fr;
+		grid-template-columns: 0.7fr 1.3fr;
 		gap: 48px;
 		align-items: center;
 	}
@@ -450,9 +446,6 @@ const jsonLd = {
 		.services-teaser-grid { grid-template-columns: 1fr; gap: 14px; }
 		.case-grid { gap: 10px; }
 		.hero-collage { gap: 10px; }
-		/* Tighter proof cards so all three fit in about one phone screen */
-		.proof-item { padding: 12px 16px; gap: 2px; }
-		:global(.proof-band) { padding: 28px 0; }
 	}
 
 </style>

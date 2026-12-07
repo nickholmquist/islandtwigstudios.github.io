@@ -147,6 +147,9 @@
     --pink: #f2a0c8;
     --orange: #f5a86a;
     --bw: 3px;
+    /* Corner rounding for the neobrutalist skin: cards/images, then small stickers */
+    --r: 14px;
+    --r-sm: 6px;
     --sh: 5px 5px 0 var(--k);
     --sh-sm: 3px 3px 0 var(--k);
     --sh-lg: 8px 8px 0 var(--k);
@@ -609,7 +612,7 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 
 /* Eyebrows: small lilac stickers */
 #site .eyebrow {
-    background: var(--lilac); color: var(--k); border: 2.5px solid var(--k); border-radius: 0;
+    background: var(--lilac); color: var(--k); border: 2.5px solid var(--k); border-radius: var(--r-sm);
     box-shadow: var(--sh-sm); font-weight: 800; padding: 6px 12px 5px;
 }
 
@@ -618,21 +621,21 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
     .explore-card, .phase-card, .fit-col, .testimonial-placeholder, .custom-tier, .process-step,
     .contact-card, .policy-card, .highlight-box, .study-summary-card, .study-cta-card,
     .recognition-card, .highlight-card, .mammoth-card, .tsk-next, .intake-card, .bottom-cta, .principle-list li,
-    .proof-item, .testimonial-card) {
-    background: #fff; color: var(--k); border: var(--bw) solid var(--k); border-radius: 0; box-shadow: var(--sh);
+    .testimonial-card) {
+    background: #fff; color: var(--k); border: var(--bw) solid var(--k); border-radius: var(--r); box-shadow: var(--sh);
 }
-#site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card, .proof-item) { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+#site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card) { transition: transform 0.15s ease, box-shadow 0.15s ease; }
 @media (hover: hover) {
-    #site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card, .proof-item):hover { transform: translate(-3px, -3px); box-shadow: var(--sh-lg); }
+    #site :is(.services-teaser-card, .offer-card, .featured-card, .explore-card):hover { transform: translate(-3px, -3px); box-shadow: var(--sh-lg); }
 }
 
 /* Images and image tiles: outlined, hard shadow, square corners */
 #site :is(.hero-image, .philosophy-image, .design-img-card, .gallery-tile, .featured-card-image, .offer-image,
     .study-hero-image, .study-image, .signature-image, .story-image, .nick-portrait, .portrait-card,
     .hero-portrait, .recognition-image, .app-tile, .nick-photo, .hero-tile) {
-    border: var(--bw) solid var(--k); border-radius: 0; box-shadow: var(--sh);
+    border: var(--bw) solid var(--k); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden;
 }
-#site :is(.featured-card-image, .offer-image) { box-shadow: none; border-width: 0 0 var(--bw) 0; }
+#site :is(.featured-card-image, .offer-image) { box-shadow: none; border-width: 0 0 var(--bw) 0; border-radius: calc(var(--r) - var(--bw)) calc(var(--r) - var(--bw)) 0 0; }
 #site :is(.hero-image, .philosophy-image, .design-img-card, .gallery-tile, .featured-card-image, .offer-image,
     .study-hero-image, .study-image, .signature-image, .story-image, .nick-portrait, .portrait-card, .hero-portrait, .recognition-image, .nick-photo) img { border-radius: 0; }
 
@@ -650,23 +653,23 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 
 /* Small badges on images (Case Study, Winner, Top 8): yellow stickers */
 #site :is(.featured-card-image .badge, .gallery-tile-badge) {
-    background: var(--yellow); color: var(--k); border: 2px solid var(--k); border-radius: 0; box-shadow: 2px 2px 0 var(--k);
+    background: var(--yellow); color: var(--k); border: 2px solid var(--k); border-radius: var(--r-sm); box-shadow: 2px 2px 0 var(--k);
 }
 #site .featured-card::before { display: none; }
-#site .study-meta-honor { background: var(--yellow); color: var(--k); border: 2.5px solid var(--k); border-radius: 0; box-shadow: var(--sh-sm); font-weight: 800; }
+#site .study-meta-honor { background: var(--yellow); color: var(--k); border: 2.5px solid var(--k); border-radius: var(--r-sm); box-shadow: var(--sh-sm); font-weight: 800; }
 
 /* Starting-price sticker (Services, Next Chapter Session paths) */
 .price-tag {
     display: inline-block; align-self: flex-start; margin: 6px 0 14px; padding: 4px 10px;
     font-size: var(--fs-caption); font-weight: 800; letter-spacing: 0.02em;
 }
-#site .price-tag { background: var(--yellow); color: var(--k); border: 2px solid var(--k); box-shadow: 2px 2px 0 var(--k); }
+#site .price-tag { background: var(--yellow); color: var(--k); border: 2px solid var(--k); border-radius: var(--r-sm); box-shadow: 2px 2px 0 var(--k); }
 
 /* Step numbers: chunky purple instead of thin monospace */
 #site :is(.process-num, .step-num, .phase-num) { font-family: var(--display); font-weight: 400; color: var(--purple); font-size: 28px; }
 
 /* Pull quotes: yellow callout */
-#site .pull-quote { background: var(--yellow); color: var(--k); border: var(--bw) solid var(--k); border-radius: 0; box-shadow: var(--sh); font-weight: 600; }
+#site .pull-quote { background: var(--yellow); color: var(--k); border: var(--bw) solid var(--k); border-radius: var(--r); box-shadow: var(--sh); font-weight: 600; }
 
 /* Hero images get one playful tilt per page; they straighten on hover.
    Uses the standalone rotate/translate properties so page entrance
@@ -679,7 +682,7 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 /* Forms */
 #site .intake-card { padding: 40px; }
 @media (max-width: 480px) { #site .intake-card { padding: 22px; } }
-#site .field :is(input, textarea) { border: 2.5px solid var(--k); border-radius: 0; background: #fff; }
+#site .field :is(input, textarea) { border: 2.5px solid var(--k); border-radius: var(--r-sm); background: #fff; }
 #site .field :is(input, textarea):focus { border-color: var(--purple); box-shadow: var(--sh-sm); }
 #site .form-divider { height: var(--bw); background: var(--k); }
 
