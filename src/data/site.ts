@@ -23,10 +23,18 @@ export const site = {
 	showApps: false,
 };
 
-// Starting prices, shown on /services and the Next Chapter Session's three
-// paths. Change them here. Every project is still quoted after the call.
+// Starting prices (raised Dec 2026). Change them here, once: /services shows
+// the bare amounts on its package cards, and the homepage and Next Chapter
+// Session show the "Starting at" versions. Every project is still quoted
+// after the call.
+export const priceAmounts = {
+	logo: '$750',
+	identity: '$1,800',
+	elevate: '$300',
+};
+
 export const prices = {
-	logo: 'Starting at $200',
-	identity: 'Starting at $800',
-	elevate: 'Custom quote',
+	logo: `Starting at ${priceAmounts.logo}`,
+	identity: `Starting at ${priceAmounts.identity}`,
+	elevate: `Starting at ${priceAmounts.elevate}`,
 };

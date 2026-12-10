@@ -666,7 +666,7 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
     .explore-card, .phase-card, .fit-col, .testimonial-placeholder, .custom-tier, .process-step,
     .contact-card, .policy-card, .highlight-box, .study-summary-card, .study-cta-card,
     .recognition-card, .highlight-card, .mammoth-card, .intake-card, .bottom-cta, .principle-list li,
-    .testimonial-card) {
+    .testimonial-card, .price-card, .faq-item) {
     background: #fff; color: var(--k); border: var(--bw) solid var(--k); border-radius: var(--r); box-shadow: var(--sh);
 }
 /* Only cards that are links lift on hover, so nothing looks clickable that isn't */
@@ -674,6 +674,12 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
 @media (hover: hover) {
     #site a:is(.services-teaser-card, .offer-card, .featured-card, .explore-card):hover { transform: translate(-3px, -3px); box-shadow: var(--sh-lg); }
 }
+
+/* Services: the featured package card is filled purple, and the
+   founding-rate badge is a purple eyebrow. Text colors for the card's
+   contents are set in services.astro. */
+#site .price-card.is-featured { background: var(--purple); color: #fbf6ec; box-shadow: var(--sh-lg); }
+#site .eyebrow.eyebrow-accent { background: var(--purple); color: #fff; }
 
 /* Images and image tiles: outlined, hard shadow, square corners */
 #site :is(.hero-image, .philosophy-image, .design-img-card, .gallery-tile, .featured-card-image, .offer-image,
