@@ -9,6 +9,8 @@ export interface TestimonialData {
 	quote: string;
 	name: string;
 	business: string;
+	/** Optional star rating (1 to 5), shown above the quote. */
+	rating?: number;
 	/** Optional link to where the quote was posted (e.g. the Google review). */
 	source?: { label: string; href: string };
 }
@@ -19,7 +21,8 @@ export const testimonials: TestimonialData[] = [
 		quote: "I've worked with IslandTwig Studios on everything from website design to product packaging for my business, and I couldn't be happier! The creativity, attention to detail, and ability to bring my vision to life have made such a difference in my brand. As a small business owner, having someone who understands my aesthetic and genuinely cares about the outcome is invaluable. I highly recommend IslandTwig Studios to anyone looking to elevate their brand!",
 		name: 'Ashley H.',
 		business: 'Hey Bright Teeth Whitening',
-		source: { label: '5-star review on Google', href: 'https://share.google/Fn5lp48PEuOkZi5MU' },
+		rating: 5,
+		source: { label: 'Read the review on Google', href: 'https://share.google/Fn5lp48PEuOkZi5MU' },
 	},
 	{
 		quote: 'TODO: QuickFuze quote',

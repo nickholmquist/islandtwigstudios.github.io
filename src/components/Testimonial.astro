@@ -8,24 +8,34 @@ interface Props extends TestimonialData {
 	class?: string;
 }
 
-const { quote, name, business, class: className } = Astro.props;
+const { quote, name, business, rating, source, class: className } = Astro.props;
 const ready = isReady({ quote, name, business });
 ---
 
 {ready && (
 	<figure class:list={['testimonial-card', className]}>
+		{rating && <p class="stars" role="img" aria-label={`${rating} out of 5 stars`}>{Array.from({ length: rating }, () => <span>&#9733;</span>)}</p>}
 		<blockquote class="testimonial-quote">&ldquo;{quote}&rdquo;</blockquote>
 		<figcaption class="testimonial-cite">
 			<span class="testimonial-name">{name}</span>
 			<span class="testimonial-business">{business}</span>
 		</figcaption>
+		{source && <a class="testimonial-source" href={source.href} target="_blank" rel="noopener">{source.label}</a>}
 	</figure>
 )}
 
 <style>
 	.testimonial-card { max-width: 760px; margin: 0 auto; padding: 32px 36px; text-align: left; }
-	.testimonial-quote { font-size: var(--fs-lead); font-weight: 600; line-height: 1.55; margin: 0 0 18px; }
+	/* Quote type matches the Services page's testimonial band */
+	.testimonial-quote { font-size: var(--fs-body-lg); font-weight: 500; line-height: 1.65; margin: 0 0 18px; }
 	.testimonial-cite { display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-small); }
 	.testimonial-name { font-weight: 700; }
+	/* Small yellow sticker link to the original review (e.g. on Google) */
+	.testimonial-source {
+		display: inline-block; margin-top: 18px; padding: 5px 12px;
+		font-size: var(--fs-caption); font-weight: 800; color: var(--k); text-decoration: none;
+		background: var(--yellow); border: 2.5px solid var(--k); border-radius: var(--r-sm); box-shadow: var(--sh-sm);
+	}
+	.testimonial-source:hover { text-decoration: underline; }
 	@media (max-width: 480px) { .testimonial-card { padding: 24px 22px; } }
 </style>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import IntakeForm from '../components/IntakeForm.astro';
+import Testimonial from '../components/Testimonial.astro';
 import { testimonialFor } from '../data/testimonials';
 import { priceAmounts } from '../data/site';
 
@@ -74,11 +75,8 @@ const faqs = [
 	{ q: "What's the founding client rate?", a: 'My next 3 clients get a reduced rate in exchange for a testimonial and permission to share the project.' },
 ];
 
-// Real quote from src/data/testimonials.ts once one is filled in. Until
-// then a bracketed placeholder shows on the local dev server only, so it
-// can never reach the live site.
+// Client quote from src/data/testimonials.ts (hidden until one is ready).
 const quote = testimonialFor.services;
-const showQuote = !!quote || import.meta.env.DEV;
 ---
 
 <Layout
@@ -167,34 +165,17 @@ const showQuote = !!quote || import.meta.env.DEV;
 	</div>
 	</section>
 
-	{showQuote && (
-		<section class="services-band-brand">
+	<!-- TESTIMONIAL: same card as the homepage (renders only once
+	     src/data/testimonials.ts has a real quote) -->
+	{quote && (
+		<section class="services-band-soft testimonial-band">
 		<div class="content">
-			<figure class="brand-quote">
-				{quote ? (
-					<>
-						<blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>
-						<figcaption>
-							{quote.name}, {quote.business}
-							{quote.source && (
-								<a class="quote-source" href={quote.source.href} target="_blank" rel="noopener">
-									<span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {quote.source.label}
-								</a>
-							)}
-						</figcaption>
-					</>
-				) : (
-					<>
-						<blockquote>[Client testimonial goes here]</blockquote>
-						<figcaption>[Client name], [Business]</figcaption>
-					</>
-				)}
-			</figure>
+			<Testimonial {...quote} />
 		</div>
 		</section>
 	)}
 
-	<section class="services-band-soft">
+	<section class="services-band-dark">
 	<div class="content">
 		<section class="faq-section">
 			<h2>Questions</h2>
@@ -397,30 +378,9 @@ const showQuote = !!quote || import.meta.env.DEV;
 	.custom-tier p { font-size: var(--fs-small); line-height: 1.6; color: var(--text-dim); max-width: 640px; }
 	.custom-tier :global(.custom-tier-cta) { flex-shrink: 0; }
 
-	/* ═══ TESTIMONIAL BAND ═══ */
-
-	.services-band-brand {
-		background: var(--purple);
-		color: #fbf6ec;
-		padding: 72px 0;
-		border-top: var(--bw) solid var(--k);
-		border-bottom: var(--bw) solid var(--k);
-	}
-	.brand-quote { max-width: 760px; margin: 0 auto; text-align: center; }
-	.brand-quote blockquote {
-		font-family: var(--display); font-size: clamp(18px, 2vw, 22px); line-height: 1.5;
-		margin: 0 0 20px; color: #ffffff;
-	}
-	.brand-quote figcaption {
-		display: flex; flex-direction: column; align-items: center; gap: 10px;
-		font-size: var(--fs-small); font-weight: 700; color: #eadcf0;
-	}
-	.quote-source {
-		display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px;
-		font-size: var(--fs-caption); font-weight: 800; color: var(--k); text-decoration: none;
-		background: var(--yellow); border: 2.5px solid var(--k); border-radius: var(--r-sm); box-shadow: var(--sh-sm);
-	}
-	.quote-source:hover { text-decoration: underline; }
+	/* ═══ TESTIMONIAL BAND ═══
+	   Card styling is shared with the homepage (Testimonial.astro). */
+	.testimonial-band { padding: 72px 0; }
 
 	/* ═══ FAQ ═══ */
 
@@ -569,7 +529,6 @@ const showQuote = !!quote || import.meta.env.DEV;
 
 	@media (max-width: 768px) {
 		.content { padding: 0 24px; }
-		.services-band-brand { padding: 56px 0; }
 		.header { padding-top: 40px; }
 		.services-band-light { padding: 40px 0 48px; }
 		.services-band-dark, .services-band-soft { padding: 48px 0; }
